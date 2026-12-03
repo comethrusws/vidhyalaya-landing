@@ -10,15 +10,15 @@ export function Footer() {
         {/* Brand and description */}
         <div className="footer-new__brand">
           <div className="footer-new__tagline">
-            <span className="footer-new__ai">AI-native</span>{" "}
+            <span className="footer-new__highlight">Nepal's EMIS</span>{" "}
             <span className="footer-new__tagline-text">
-              trust infrastructure<br />built for regulation.
+              for modern schools<br />and colleges.
             </span>
           </div>
           
           <p className="footer-new__description">
-            An education management information system, built in Kathmandu for Nepali schools and
-            colleges.
+            Admissions, attendance, fees, exams, payroll and government reporting — 
+            built in Kathmandu for Nepali education.
           </p>
 
           {/* Status indicator */}

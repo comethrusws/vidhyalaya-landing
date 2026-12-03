@@ -9,7 +9,7 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const title = "Vidhyalaya EMIS — EMIS & School Management Software in Nepal";
+const title = "Vidhyalaya EMIS | EMIS & School Management Software in Nepal";
 const description =
   "Vidhyalaya EMIS is Nepal's EMIS and SMIS: admissions, attendance, fees, exams, payroll, transport and government reporting in one school management software. A Stratigo company, built in Kathmandu.";
 
