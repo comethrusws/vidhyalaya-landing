@@ -2090,6 +2090,16 @@ button {
   border-top: 1px solid rgba(239, 233, 219, 0.16);
 }
 
+.info-row-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-row-group .info-row:last-child {
+  padding-top: 0;
+  border-bottom: none;
+}
+
 .info-row {
   display: flex;
   align-items: flex-start;

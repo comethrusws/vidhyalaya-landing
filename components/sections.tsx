@@ -474,24 +474,31 @@ export function Contact() {
               </span>
             </a>
 
-            <a
-              className="info-row"
-              href={c.mapUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="info-row__icon">
-                <Pin size={15} />
-              </span>
-              <span>
-                <em>Office</em>
-                <strong>{c.addressLine2}</strong>
-                <i>{c.addressLine1}</i>
-                <i>
-                  <a href={c.officePhoneHref}>{c.officePhone}</a>
-                </i>
-              </span>
-            </a>
+            <div className="info-row-group">
+              <a
+                className="info-row"
+                href={c.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="info-row__icon">
+                  <Pin size={15} />
+                </span>
+                <span>
+                  <em>Office</em>
+                  <strong>{c.addressLine2}</strong>
+                  <i>{c.addressLine1}</i>
+                </span>
+              </a>
+              <div className="info-row">
+                <span className="info-row__icon" />
+                <span>
+                  <i>
+                    <a href={c.officePhoneHref}>{c.officePhone}</a>
+                  </i>
+                </span>
+              </div>
+            </div>
 
             <p className="contact__hours">
               <Clock size={13} />
