@@ -65,20 +65,19 @@ export function Footer() {
           </div>
 
           {/* Compliance Badges */}
-          <div className="flex gap-4 mt-8">
+          <div className="flex gap-6 mt-8">
             {badges.map((b) => (
               <div 
                 key={b.key} 
-                className="flex items-center gap-2.5 px-3 py-2 bg-white rounded-lg border border-gray-200 hover:border-primary/30 transition-colors"
+                className="opacity-80 hover:opacity-100 transition-opacity"
               >
                 <Image
                   src={b.image}
                   alt={b.title}
                   width={b.width}
                   height={b.height}
-                  className="w-auto h-7 object-contain"
+                  className="w-auto h-12 object-contain"
                 />
-                <span className="text-[10px] text-foreground-accent leading-tight">{b.title}</span>
               </div>
             ))}
           </div>
@@ -147,7 +146,7 @@ export function Footer() {
       <div className="mt-12 pt-8 border-t border-gray-200">
         <div className="max-w-7xl w-full mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           {/* Stratigo Attribution */}
-          <div className="flex items-center gap-2 text-foreground-accent text-sm">
+          <div className="flex items-center gap-2.5 text-foreground-accent text-sm">
             <span>A</span>
             <a 
               href={site.parent.url} 
@@ -160,7 +159,7 @@ export function Footer() {
                 alt={site.parent.name}
                 width={site.parent.logoWidth}
                 height={site.parent.logoHeight}
-                className="w-auto h-5 object-contain"
+                className="w-auto h-7 object-contain"
               />
             </a>
             <span>Company</span>
