@@ -1,9 +1,8 @@
+import Image from "next/image";
 import { Facebook, LinkedIn, YouTube } from "@/components/Icons";
-import { modules, nav, site } from "@/lib/site";
+import { badges, modules, nav, site } from "@/lib/site";
 
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="footer-new">
       <div className="footer-new__container">
@@ -21,12 +20,6 @@ export function Footer() {
             built in Kathmandu for Nepali education.
           </p>
 
-          {/* Status indicator */}
-          <div className="footer-new__status">
-            <span className="footer-new__status-dot" aria-hidden="true" />
-            All systems operational
-          </div>
-
           {/* Social links */}
           <div className="footer-new__social">
             <span className="footer-new__social-label">Follow us on</span>
@@ -39,6 +32,22 @@ export function Footer() {
             <a href={site.socials.youtube} aria-label="YouTube" target="_blank" rel="noopener noreferrer">
               <YouTube size={16} />
             </a>
+          </div>
+
+          {/* Compliance badges */}
+          <div className="footer-new__badges">
+            {badges.map((b) => (
+              <div className="footer-new__badge" key={b.key}>
+                <Image
+                  src={b.image}
+                  alt={b.title}
+                  width={b.width}
+                  height={b.height}
+                  className="footer-new__badge-img"
+                />
+                <span>{b.title}</span>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -88,9 +97,18 @@ export function Footer() {
 
       {/* Bottom bar */}
       <div className="footer-new__bottom">
-        <span className="footer-new__copyright">
-          © {year} {site.legalName}
-        </span>
+        <div className="footer-new__company">
+          <span>A</span>
+          <a href={site.parent.url} target="_blank" rel="noopener noreferrer" className="footer-new__company-logo">
+            <Image
+              src={site.parent.logo}
+              alt={site.parent.name}
+              width={site.parent.logoWidth}
+              height={site.parent.logoHeight}
+            />
+          </a>
+          <span>Company</span>
+        </div>
         <a href="#contact" className="footer-new__cta">
           Book a demo
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
@@ -101,7 +119,7 @@ export function Footer() {
 
       {/* Large wordmark background */}
       <div className="footer-new__wordmark" aria-hidden="true">
-        vidhyalaya
+        Vidhyalaya
       </div>
     </footer>
   );

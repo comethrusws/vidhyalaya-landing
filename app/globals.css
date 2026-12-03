@@ -2351,33 +2351,6 @@ button {
   color: rgba(239, 233, 219, 0.56);
 }
 
-.footer-new__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  color: rgba(239, 233, 219, 0.72);
-  margin-top: 8px;
-}
-
-.footer-new__status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #2a8a63;
-  box-shadow: 0 0 12px rgba(42, 138, 99, 0.6);
-  animation: pulse-green 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes pulse-green {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.6;
-  }
-}
-
 .footer-new__social {
   display: flex;
   align-items: center;
@@ -2407,6 +2380,46 @@ button {
   background: rgba(42, 138, 99, 0.1);
   color: #2a8a63;
   transform: translateY(-2px);
+}
+
+/* Compliance badges */
+.footer-new__badges {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+  align-items: center;
+}
+
+.footer-new__badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(239, 233, 219, 0.12);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.footer-new__badge:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(42, 138, 99, 0.3);
+}
+
+.footer-new__badge-img {
+  width: auto !important;
+  height: 32px !important;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.footer-new__badge span {
+  font-size: 11px;
+  color: rgba(239, 233, 219, 0.7);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 /* Navigation columns */
@@ -2464,11 +2477,33 @@ button {
   z-index: 2;
 }
 
-.footer-new__copyright {
-  font-size: 13px;
-  color: rgba(239, 233, 219, 0.5);
-  font-family: ui-monospace, 'SF Mono', 'Courier New', monospace;
-  letter-spacing: 0.01em;
+.footer-new__company {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(239, 233, 219, 0.6);
+}
+
+.footer-new__company-logo {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.65;
+  transition: opacity 0.2s ease;
+}
+
+.footer-new__company-logo:hover {
+  opacity: 1;
+}
+
+.footer-new__company-logo img {
+  width: auto !important;
+  height: 18px !important;
+  filter: brightness(0) invert(1) opacity(0.7);
+}
+
+.footer-new__company-logo:hover img {
+  filter: brightness(0) invert(1) opacity(1);
 }
 
 .footer-new__cta {
@@ -2542,6 +2577,10 @@ button {
   .footer-new__wordmark {
     font-size: clamp(64px, 30vw, 180px);
   }
+
+  .footer-new__badges {
+    flex-wrap: wrap;
+  }
 }
 
 @media (max-width: 640px) {
@@ -2571,6 +2610,18 @@ button {
 
   .footer-new__wordmark {
     font-size: 18vw;
+  }
+
+  .footer-new__badges {
+    gap: 12px;
+  }
+
+  .footer-new__badge {
+    padding: 6px 12px;
+  }
+
+  .footer-new__badge span {
+    font-size: 10px;
   }
 }
 
