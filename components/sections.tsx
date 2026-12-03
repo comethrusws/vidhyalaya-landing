@@ -1,0 +1,512 @@
+import Image from "next/image";
+import {
+  Arrow,
+  Bell,
+  BookIcon,
+  Bus,
+  Chart,
+  Check,
+  Chat,
+  Clock,
+  Mail,
+  People,
+  Phone,
+  Pin,
+  Shield,
+  User,
+  Wallet,
+  WhatsApp,
+} from "@/components/Icons";
+import { ArrowDoodle, BusScene, HillScene, ReceiptArt, Stamp } from "@/components/Art";
+import { ContactForm } from "@/components/ContactForm";
+import { AppMock, BrowserFrame } from "@/components/AppMock";
+import {
+  audiences,
+  badges,
+  compliancePoints,
+  feePoints,
+  idCard,
+  modules,
+  recordPoints,
+  site,
+  trustSchools,
+} from "@/lib/site";
+import type { ReactNode } from "react";
+
+const iconMap = {
+  user: User,
+  check: Check,
+  wallet: Wallet,
+  chart: Chart,
+  people: People,
+  chat: Chat,
+  book: BookIcon,
+  bus: Bus,
+  shield: Shield,
+} as const;
+
+function SectionHead({
+  index,
+  label,
+  title,
+  body,
+}: {
+  index: string;
+  label: string;
+  title: ReactNode;
+  body?: string;
+}) {
+  return (
+    <header className="sec-head">
+      <p className="eyebrow">
+        <span>{index}</span>
+        {label}
+      </p>
+      <h2 className="sec-title">{title}</h2>
+      {body ? <p className="sec-lede">{body}</p> : null}
+    </header>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+export function TrustStrip() {
+  return (
+    <section className="trust">
+      <div className="wrap trust__inner">
+        <span className="trust__label">Running in schools across Nepal</span>
+        <ul className="trust__list">
+          {trustSchools.map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+export function Product() {
+  return (
+    <section className="section" id="product">
+      <div className="wrap">
+        <div className="product__intro">
+          <SectionHead
+            index="01"
+            label="Product"
+            title={
+              <>
+                The screen your office
+                <br />
+                opens every morning.
+              </>
+            }
+            body="One dashboard for what came in, who is absent and who still owes — the same numbers your accountant and your principal read."
+          />
+          <a className="link-arrow" href="#contact">
+            Walk through it with us <Arrow size={14} />
+          </a>
+        </div>
+
+        <div className="product__shot">
+          <BrowserFrame>
+            <AppMock screen="students" />
+          </BrowserFrame>
+        </div>
+
+        <ul className="product__facts">
+          <li>
+            <span>Setup</span>
+            <strong>Live in 2–3 weeks</strong>
+          </li>
+          <li>
+            <span>Hardware</span>
+            <strong>Works with ZKTeco</strong>
+          </li>
+          <li>
+            <span>Training</span>
+            <strong>In Nepali, on site</strong>
+          </li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+export function Benefits() {
+  return (
+    <section className="section section--tight">
+      <div className="wrap benefits">
+        <article className="benefit">
+          <HillScene className="benefit__art" />
+          <div>
+            <h3>Every rupee accounted for</h3>
+            <p>Collection rate, outstanding balances and receipts, the moment they happen.</p>
+          </div>
+        </article>
+        <article className="benefit">
+          <BusScene className="benefit__art" />
+          <div>
+            <h3>Safe journeys home</h3>
+            <p>Bus location and boarding alerts, straight to the guardian&rsquo;s phone.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+export function Modules() {
+  return (
+    <section className="section" id="features">
+      <div className="wrap">
+        <SectionHead
+          index="02"
+          label="Features"
+          title="Everything the school does, in nine modules."
+          body="Switch on what you need this term and add the rest as you grow."
+        />
+
+        <div className="modules">
+          {modules.map((m) => {
+            const Icon = iconMap[m.icon];
+            return (
+              <article className="module" key={m.title}>
+                <span className="module__icon">
+                  <Icon size={18} />
+                </span>
+                <h3>{m.title}</h3>
+                <p>{m.body}</p>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+export function Fees() {
+  return (
+    <section className="section section--sage">
+      <div className="wrap split">
+        <div className="split__copy">
+          <p className="eyebrow">
+            <span>03</span>Fees
+          </p>
+          <h2 className="sec-title">Fee day, without the queue.</h2>
+          <p className="sec-lede">
+            Publish the structure once. Vidhyalaya handles invoices, part-payments and reminders —
+            and tells you the collection rate before the board asks.
+          </p>
+          <ul className="ticks">
+            {feePoints.map((p) => (
+              <li key={p}>
+                <Check size={13} />
+                {p}
+              </li>
+            ))}
+          </ul>
+          <a className="link-arrow" href="#contact">
+            Ask about fee setup <Arrow size={14} />
+          </a>
+        </div>
+
+        <div className="ledger">
+          <div className="ledger__head">
+            <span className="ledger__label">Collection rate</span>
+            <span className="ledger__stamp">This term</span>
+          </div>
+          <div className="ledger__rate">
+            <strong>75.6%</strong>
+            <em>NPR 110,054 of NPR 145,520</em>
+          </div>
+          <div className="ledger__bar">
+            <span style={{ width: "75.6%" }} />
+          </div>
+          <div className="ledger__grid">
+            <div>
+              <span>Total billed</span>
+              <strong>NPR 145,520</strong>
+            </div>
+            <div>
+              <span>Outstanding</span>
+              <strong>NPR 35,440</strong>
+            </div>
+          </div>
+          <div className="ledger__row">
+            <span className="ledger__avatar">AS</span>
+            <span>
+              <strong>Aarav Sharma</strong>
+              <em>Class 1 (A) · Computer Lab Fee</em>
+            </span>
+            <span className="ledger__amount">+ NPR 391</span>
+          </div>
+          <div className="ledger__row">
+            <span className="ledger__avatar">KT</span>
+            <span>
+              <strong>Karuna Shrestha</strong>
+              <em>Class 1 (B) · Tuition Fee</em>
+            </span>
+            <span className="ledger__amount">+ NPR 3,150</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+export function Records() {
+  return (
+    <section className="section">
+      <div className="wrap split split--rev">
+        <div className="split__shot">
+          <BrowserFrame>
+            <AppMock screen="staff" className="ui--compact" />
+          </BrowserFrame>
+          <ReceiptArt className="split__doodle" />
+        </div>
+
+        <div className="split__copy">
+          <p className="eyebrow">
+            <span>04</span>Records
+          </p>
+          <h2 className="sec-title">Every child, one file.</h2>
+          <p className="sec-lede">
+            Marks, guardians, fees and bus route live on the same record — so nothing has to be
+            copied twice.
+          </p>
+          <ul className="ticks">
+            {recordPoints.map((p) => (
+              <li key={p}>
+                <Check size={13} />
+                {p}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+export function StudentCard() {
+  return (
+    <section className="section section--sage" id="id-cards">
+      <div className="wrap split">
+        <div className="split__copy">
+          <p className="eyebrow">
+            <span>05</span>ID cards
+          </p>
+          <h2 className="sec-title">A card the gate can read.</h2>
+          <p className="sec-lede">
+            Printed from the same record — photo, class and a QR the gate scans at drop-off.
+          </p>
+          <ul className="ticks">
+            <li>
+              <Check size={13} />
+              Front desk prints, nothing to design
+            </li>
+            <li>
+              <Check size={13} />
+              QR marks the student present
+            </li>
+            <li>
+              <Check size={13} />
+              Reissued when a class changes
+            </li>
+          </ul>
+        </div>
+
+        <figure className="card-figure">
+          <div className="card-figure__frame">
+            <Image
+              src={idCard.image}
+              alt={idCard.alt}
+              width={idCard.width}
+              height={idCard.height}
+              sizes="(max-width: 860px) 62vw, 300px"
+            />
+          </div>
+          <figcaption className="card-figure__caption">
+            Student ID · printed at the front desk
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+export function Compliance() {
+  return (
+    <section className="section section--tight" id="compliance">
+      <div className="wrap compliance">
+        <div className="compliance__copy">
+          <p className="eyebrow">
+            <span>06</span>Trust
+          </p>
+          <h2 className="sec-title">Certified, registered, hosted here.</h2>
+          <p className="sec-lede">Student data is the most sensitive record a school keeps.</p>
+          <ul className="ticks ticks--tight">
+            {compliancePoints.map((p) => (
+              <li key={p}>
+                <Shield size={13} />
+                {p}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="badges">
+          {badges.map((b) => (
+            <figure className="badge" key={b.key}>
+              <div className="badge__img">
+                <Image
+                  src={b.image}
+                  alt={`${b.title} — ${b.subtitle}`}
+                  width={b.width}
+                  height={b.height}
+                  sizes="(max-width: 720px) 40vw, 200px"
+                />
+              </div>
+              <figcaption>
+                <strong>{b.title}</strong>
+                <span>{b.subtitle}</span>
+              </figcaption>
+            </figure>
+          ))}
+          <div className="badges__stamp">
+            <Stamp id="compliance" />
+            <p>Kathmandu data centre<br />Nightly encrypted backups</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+export function Audiences() {
+  return (
+    <section className="section section--sage">
+      <div className="wrap">
+        <SectionHead index="07" label="Who it's for" title="Built for the school you actually run." />
+        <div className="audiences">
+          {audiences.map((a) => (
+            <article className="audience" key={a.title}>
+              <h3>{a.title}</h3>
+              <p>{a.body}</p>
+              <ul>
+                {a.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+export function Contact() {
+  const c = site.contact;
+  return (
+    <section className="section contact" id="contact">
+      <div className="wrap">
+        <div className="contact__head">
+          <p className="eyebrow">
+            <span>08</span>Contact
+          </p>
+          <h2 className="sec-title">Book a demo, or just call.</h2>
+          <p className="sec-lede">
+            We&rsquo;ll look at your academic calendar and fee heads — not a slide deck.
+          </p>
+          <ArrowDoodle className="contact__doodle" />
+        </div>
+
+        <div className="contact__grid">
+          <div className="contact__info">
+            <div className="info-row">
+              <span className="info-row__icon">
+                <Phone size={15} />
+              </span>
+              <span>
+                <em>Sales &amp; demos</em>
+                <span className="info-row__numbers">
+                  {c.salesPhones.map((p) => (
+                    <a key={p.href} href={p.href}>
+                      {p.display}
+                    </a>
+                  ))}
+                </span>
+              </span>
+            </div>
+
+            <a
+              className="info-row"
+              href={`https://wa.me/${c.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="info-row__icon">
+                <WhatsApp size={15} />
+              </span>
+              <span>
+                <em>WhatsApp</em>
+                <strong>{c.salesPhones[0].display}</strong>
+              </span>
+            </a>
+
+            <a className="info-row" href={`mailto:${c.email}`}>
+              <span className="info-row__icon">
+                <Mail size={15} />
+              </span>
+              <span>
+                <em>Email</em>
+                <strong>{c.email}</strong>
+              </span>
+            </a>
+
+            <a
+              className="info-row"
+              href={c.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="info-row__icon">
+                <Pin size={15} />
+              </span>
+              <span>
+                <em>Office</em>
+                <strong>{c.addressLine2}</strong>
+                <i>{c.addressLine1}</i>
+                <i>
+                  <a href={c.officePhoneHref}>{c.officePhone}</a>
+                </i>
+              </span>
+            </a>
+
+            <p className="contact__hours">
+              <Clock size={13} />
+              {c.hours}
+            </p>
+
+            <p className="contact__promise">
+              <Bell size={13} />
+              A reply within one working day.
+            </p>
+          </div>
+
+          <ContactForm />
+        </div>
+      </div>
+    </section>
+  );
+}
