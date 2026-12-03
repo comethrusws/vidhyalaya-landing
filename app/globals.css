@@ -1,9 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 /* ------------------------------------------------------------------
    Vidhyalaya — design system
    Warm paper, deep green ink, one typeface (Inter), hand-drawn detail.
+   Color system aligned with Stratigo brand identity.
 ------------------------------------------------------------------ */
 
 :root {
+  /* Tailwind-compatible colors */
+  --background: #ffffff;
+  --foreground: #171717;
+  --primary: #00bd62;
+  --secondary: #007a45;
+  --primary-accent: #009a52;
+  --foreground-accent: #454545;
+  --hero-background: #F3F3F5;
+
+  /* Legacy paper colors */
   --paper: #f7f4ec;
   --paper-2: #fffdf7;
   --paper-3: #f1ede1;
