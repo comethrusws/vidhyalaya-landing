@@ -18,10 +18,10 @@
   --foreground-accent: #454545;
   --hero-background: #F3F3F5;
 
-  /* Legacy paper colors */
-  --paper: #f7f4ec;
-  --paper-2: #fffdf7;
-  --paper-3: #f1ede1;
+  /* Legacy paper colors, now neutral white */
+  --paper: #ffffff;
+  --paper-2: #ffffff;
+  --paper-3: #f6f6f6;
 
   --ink: #14231c;
   --ink-soft: #4d5c53;
@@ -33,14 +33,14 @@
   --green-600: #1c6b4b;
   --green-500: #2a8a63;
   --green-100: #e4efe6;
-  --sage: #edf1e5;
-  --sage-2: #e3ead9;
+  --sage: #f7f8f5;
+  --sage-2: #eff1ec;
 
   --clay: #b8603b;
   --ochre: #cf9a4a;
 
-  --line: #e2dccb;
-  --line-soft: #ebe6d8;
+  --line: #e5e5e5;
+  --line-soft: #eeeeee;
 
   --radius: 18px;
   --radius-sm: 12px;
@@ -3554,5 +3554,26 @@ section[id] {
 @media (max-width: 520px) {
   .hero__title--ne {
     font-size: 32px;
+  }
+}
+
+/* ================================================================
+   Scroll reveal
+================================================================ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
   }
 }

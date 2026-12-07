@@ -39,7 +39,6 @@ import {
   site,
   techImages,
   techStack,
-  trustSchools,
 } from "@/lib/site";
 import type { ReactNode } from "react";
 
@@ -80,25 +79,9 @@ function SectionHead({
 }
 
 /* ------------------------------------------------------------------ */
-export function TrustStrip() {
-  return (
-    <section className="trust">
-      <div className="wrap trust__inner">
-        <span className="trust__label">Running in schools across Nepal</span>
-        <ul className="trust__list">
-          {trustSchools.map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 export function Product() {
   return (
-    <section className="section" id="product">
+    <section data-reveal className="section" id="product">
       <div className="wrap">
         <div className="product__intro">
           <SectionHead
@@ -145,7 +128,7 @@ export function Product() {
 /* ------------------------------------------------------------------ */
 export function Benefits() {
   return (
-    <section className="section section--tight">
+    <section data-reveal className="section section--tight">
       <div className="wrap benefits">
         <article className="benefit">
           <HillScene className="benefit__art" />
@@ -169,7 +152,7 @@ export function Benefits() {
 /* ------------------------------------------------------------------ */
 export function FreePackage() {
   return (
-    <section className="section section--sage" id="pricing">
+    <section data-reveal className="section section--sage" id="pricing">
       <div className="wrap">
         <SectionHead
           ne={nepali.pricing}
@@ -216,7 +199,7 @@ export function FreePackage() {
 /* ------------------------------------------------------------------ */
 export function Modules() {
   return (
-    <section className="section" id="features">
+    <section data-reveal className="section" id="features">
       <div className="wrap">
         <SectionHead
           ne={nepali.features}
@@ -245,7 +228,7 @@ export function Modules() {
 /* ------------------------------------------------------------------ */
 export function Fees() {
   return (
-    <section className="section section--sage">
+    <section data-reveal className="section section--sage">
       <div className="wrap split">
         <div className="split__copy">
           <h2 className="sec-title">Fee day, without the queue.</h2>
@@ -313,7 +296,7 @@ export function Fees() {
 /* ------------------------------------------------------------------ */
 export function Records() {
   return (
-    <section className="section">
+    <section data-reveal className="section">
       <div className="wrap split split--rev">
         <div className="split__shot">
           <BrowserFrame>
@@ -344,7 +327,7 @@ export function Records() {
 /* ------------------------------------------------------------------ */
 export function StudentCard() {
   return (
-    <section className="section section--sage" id="id-cards">
+    <section data-reveal className="section section--sage" id="id-cards">
       <div className="wrap split">
         <div className="split__copy">
           <h2 className="sec-title">One card runs the whole day.</h2>
@@ -387,7 +370,7 @@ export function StudentCard() {
 /* ------------------------------------------------------------------ */
 export function TechStack() {
   return (
-    <section className="section">
+    <section data-reveal className="section">
       <div className="wrap">
         <SectionHead
           ne={nepali.tech}
@@ -427,7 +410,7 @@ export function TechStack() {
 /* ------------------------------------------------------------------ */
 export function AppShowcase() {
   return (
-    <section className="section section--sage">
+    <section data-reveal className="section section--sage">
       <div className="wrap split">
         <div className="split__copy">
           <h2 className="sec-title">The school, in every guardian&rsquo;s pocket.</h2>
@@ -492,7 +475,7 @@ export function AppShowcase() {
 /* ------------------------------------------------------------------ */
 export function Compliance() {
   return (
-    <section className="section section--tight" id="compliance">
+    <section data-reveal className="section section--tight" id="compliance">
       <div className="wrap compliance">
         <div className="compliance__copy">
           <h2 className="sec-title">Certified, registered, hosted here.</h2>
@@ -541,7 +524,7 @@ export function Compliance() {
 /* ------------------------------------------------------------------ */
 export function Audiences() {
   return (
-    <section className="section section--sage">
+    <section data-reveal className="section section--sage">
       <div className="wrap">
         <SectionHead
           ne={nepali.audiences}
@@ -568,7 +551,7 @@ export function Audiences() {
 /* ------------------------------------------------------------------ */
 export function Faq() {
   return (
-    <section className="section" id="faq">
+    <section data-reveal className="section" id="faq">
       <div className="wrap">
         <SectionHead
           ne={nepali.faq}
@@ -592,7 +575,7 @@ export function Faq() {
 export function Contact() {
   const c = site.contact;
   return (
-    <section className="section contact" id="contact">
+    <section data-reveal className="section contact" id="contact">
       <div className="wrap">
         <div className="contact__head">
           <h2 className="sec-title">Book a demo, or just call.</h2>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -105,7 +106,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f7f4ec",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -157,6 +158,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#product">
           Skip to content
         </a>
+        <ScrollReveal />
+        <noscript>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
         {children}
         <script
           type="application/ld+json"

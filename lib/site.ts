@@ -47,12 +47,6 @@ export const nav = [
   { label: "Contact", href: "#contact" },
 ];
 
-export const heroStats = [
-  { value: "650+", label: "Schools & colleges" },
-  { value: "410,000", label: "Student records" },
-  { value: "14 yrs", label: "Building for Nepal" },
-];
-
 export const badges = [
   {
     key: "iso",
@@ -78,14 +72,6 @@ export const idCard = {
   height: 1536,
   alt: "Vidhyalaya student ID card with photo, student number 20241052, class 11, validity and a QR code",
 } as const;
-
-export const trustSchools = [
-  "Himalayan Academy",
-  "Shree Janata Secondary",
-  "Sagarmatha +2",
-  "Koshi College",
-  "Nepal Public School",
-];
 
 export const modules = [
   { title: "Admissions", body: "Enquiry to master record.", icon: "user" },

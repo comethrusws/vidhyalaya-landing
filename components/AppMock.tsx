@@ -48,11 +48,11 @@ const unpaid = [
 ];
 
 const students = [
-  { initials: "BJ", name: "Basab Jha", meta: "2083c01s001 · HABS-01-2083-001 · LKG (A)", roll: "N/A", gender: "Male", guardian: "Basab Jha", admitted: "28 Kartik 2083" },
-  { initials: "AS", name: "Aarav Sharma", meta: "2083c03s001 · HABS-03-2083-001 · Class 1 (A)", roll: "1", gender: "Male", guardian: "Rohan Sharma", admitted: "2 Shrawan 2083" },
-  { initials: "DM", name: "Dipesh Maharjan", meta: "2083c03s007 · HABS-03-2083-007 · Class 1 (A)", roll: "7", gender: "Male", guardian: "Dipesh Maharjan", admitted: "20 Shrawan 2083" },
-  { initials: "KS", name: "Karuna Shrestha", meta: "2083c03s006 · HABS-03-2083-006 · Class 1 (B)", roll: "6", gender: "Female", guardian: "Kiran Shrestha", admitted: "17 Shrawan 2083" },
-  { initials: "KS", name: "Kiran Sharma", meta: "2083c03s005 · HABS-03-2083-005 · Class 1 (A)", roll: "5", gender: "Male", guardian: "Rohan Sharma", admitted: "14 Shrawan 2083" },
+  { initials: "BJ", name: "Basab Jha", meta: "2083c01s001 · VDS-01-2083-001 · LKG (A)", roll: "N/A", gender: "Male", guardian: "Basab Jha", admitted: "28 Kartik 2083" },
+  { initials: "AS", name: "Aarav Sharma", meta: "2083c03s001 · VDS-03-2083-001 · Class 1 (A)", roll: "1", gender: "Male", guardian: "Rohan Sharma", admitted: "2 Shrawan 2083" },
+  { initials: "DM", name: "Dipesh Maharjan", meta: "2083c03s007 · VDS-03-2083-007 · Class 1 (A)", roll: "7", gender: "Male", guardian: "Dipesh Maharjan", admitted: "20 Shrawan 2083" },
+  { initials: "KS", name: "Karuna Shrestha", meta: "2083c03s006 · VDS-03-2083-006 · Class 1 (B)", roll: "6", gender: "Female", guardian: "Kiran Shrestha", admitted: "17 Shrawan 2083" },
+  { initials: "KS", name: "Kiran Sharma", meta: "2083c03s005 · VDS-03-2083-005 · Class 1 (A)", roll: "5", gender: "Male", guardian: "Rohan Sharma", admitted: "14 Shrawan 2083" },
 ];
 
 const staffRows = [
@@ -113,7 +113,7 @@ function Top({ crumb }: { crumb: string }) {
       <div className="ui-top__right">
         <span className="ui-school">
           <i />
-          HABS
+          VDS
         </span>
         <span className="ui-search">Search</span>
         <span className="ui-avatar">SA</span>
@@ -127,8 +127,8 @@ function Dashboard() {
     <div className="ui-main">
       <div className="ui-head">
         <div>
-          <span className="ui-kicker">HABS</span>
-          <h4>Himalayan Academy of Basic Sciences</h4>
+          <span className="ui-kicker">VDS</span>
+          <h4>Vidhyalaya Demo School</h4>
           <p>Academic session 2083 · Kathmandu</p>
         </div>
         <div className="ui-head__actions">

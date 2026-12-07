@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import {
-  TrustStrip,
   Product,
   FreePackage,
   Modules,
@@ -98,7 +97,6 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <TrustStrip />
         <Product />
         <FreePackage />
         <Modules />
