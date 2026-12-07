@@ -105,9 +105,14 @@ export function Footer() {
           <p>
             A{" "}
             <a href={site.parent.url} target="_blank" rel="noopener noreferrer">
-              Stratigo
-            </a>{" "}
-            company
+              <Image
+                src={site.parent.logo}
+                alt={site.parent.name}
+                width={site.parent.logoWidth}
+                height={site.parent.logoHeight}
+                className="footer__parent-logo"
+              />
+            </a>
           </p>
           <p>
             &copy; {new Date().getFullYear()} {site.legalName}. All rights reserved.

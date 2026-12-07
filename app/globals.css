@@ -3081,3 +3081,12 @@ section[id] {
   margin-inline: auto;
   border-radius: var(--radius);
 }
+
+/* ================================================================
+   Footer — Stratigo wordmark in bottom bar
+================================================================ */
+.footer__parent-logo {
+  height: 20px;
+  width: auto;
+  vertical-align: middle;
+}
