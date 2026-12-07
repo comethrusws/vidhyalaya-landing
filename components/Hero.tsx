@@ -14,9 +14,16 @@ export function Hero() {
 
           <h1 className="hero__title hero__title--ne" lang="ne">
             {nepali.heroTitle}
+            <span className="hero__h1-en" lang="en">
+              School management system and EMIS software for Nepal
+            </span>
           </h1>
 
-          <p className="hero__sub">School management software for Nepal</p>
+          <p className="hero__lede">
+            Admissions, attendance, fees, exams, payroll and CEHRD reporting in
+            one school management system, free for schools and colleges across
+            Nepal.
+          </p>
 
           <div className="hero__cta">
             <a className="btn btn--ink" href="#contact">

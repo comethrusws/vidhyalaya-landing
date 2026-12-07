@@ -4,6 +4,10 @@ import { site } from "@/lib/site";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
+      { userAgent: "Googlebot", allow: "/" },
+      { userAgent: "Bingbot", allow: "/" },
+      { userAgent: "Twitterbot", allow: "/" },
+      { userAgent: "facebookexternalhit", allow: "/" },
       {
         userAgent: "*",
         allow: "/",
@@ -11,6 +15,6 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${site.domain}/sitemap.xml`,
-    host: site.domain,
+    host: new URL(site.domain).host,
   };
 }

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
-import { site } from "@/lib/site";
+import { keywords, seoDescription, seoTitle, site } from "@/lib/site";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 const inter = Inter({
@@ -17,9 +17,8 @@ const notoDevanagari = Noto_Sans_Devanagari({
   weight: ["400", "500", "600", "700"],
 });
 
-const title = "Vidhyalaya EMIS | EMIS & School Management Software in Nepal";
-const description =
-  "Vidhyalaya EMIS is Nepal's EMIS and SMIS: admissions, attendance, fees, exams, payroll, transport and government reporting in one school management software. A Stratigo company, built in Kathmandu.";
+const title = seoTitle;
+const description = seoDescription;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain),
@@ -30,36 +29,7 @@ export const metadata: Metadata = {
   description,
   applicationName: site.name,
   generator: "Next.js",
-  keywords: [
-    "EMIS Nepal",
-    "EMIS software Nepal",
-    "SMIS Nepal",
-    "school management software Nepal",
-    "school management system Nepal",
-    "school software Nepal",
-    "college management software Nepal",
-    "education management information system Nepal",
-    "EMIS software Kathmandu",
-    "school ERP Nepal",
-    "student information system Nepal",
-    "attendance software Nepal",
-    "school fee management software Nepal",
-    "result management software Nepal",
-    "best school management software in Nepal",
-    "free school management software Nepal",
-    "school software with online payment Nepal",
-    "CEHRD EMIS reporting software",
-    "school attendance biometric software Nepal",
-    "student ID card system Nepal",
-    "school bus GPS tracking Nepal",
-    "विद्यालय व्यवस्थापन सफ्टवेयर",
-    "स्कुल म्यानेजमेन्ट सफ्टवेयर नेपाल",
-    "निःशुल्क स्कुल सफ्टवेयर",
-    "विद्यालय EMIS",
-    "स्कुल व्यवस्थापन प्रणाली",
-    "EMIS",
-    "SMIS",
-  ],
+  keywords: [...keywords],
   authors: [{ name: site.productLine, url: site.domain }],
   creator: site.name,
   publisher: site.legalName,
@@ -67,6 +37,11 @@ export const metadata: Metadata = {
   classification: "School Management Software",
   alternates: {
     canonical: "/",
+    languages: {
+      "en-NP": "/",
+      "ne-NP": "/",
+      "x-default": "/",
+    },
   },
   openGraph: {
     type: "website",
@@ -99,9 +74,13 @@ export const metadata: Metadata = {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/icon.svg" }],
   },
+  formatDetection: { telephone: true, address: false, email: true },
+  referrer: "origin-when-cross-origin",
   other: {
     "geo.region": "NP-BA",
     "geo.placename": "Kathmandu, Nepal",
+    "geo.position": "27.7172;85.3240",
+    ICBM: "27.7172, 85.3240",
   },
 };
 
@@ -129,8 +108,35 @@ const orgJsonLd = {
     url: site.parent.url,
   },
   foundingDate: "2012",
+  slogan: "Nepal's EMIS for modern schools",
+  knowsLanguage: ["en", "ne"],
   areaServed: { "@type": "Country", name: "Nepal" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Kathmandu",
+    addressRegion: "Bagmati",
+    addressCountry: "NP",
+  },
   sameAs: [site.socials.facebook, site.socials.linkedin, site.socials.youtube],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "School management modules",
+    itemListElement: [
+      "Admissions and student records",
+      "Biometric and RFID attendance",
+      "Fees, billing and accounting",
+      "Exams, marksheets and results",
+      "HR and payroll",
+      "Library circulation",
+      "Transport and GPS tracking",
+      "Hostel and canteen",
+      "Parent and teacher mobile apps",
+      "CEHRD / EMIS reporting",
+    ].map((name) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name },
+    })),
+  },
   contactPoint: site.contact.salesPhones.map((p) => ({
     "@type": "ContactPoint",
     telephone: p.display,

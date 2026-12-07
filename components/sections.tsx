@@ -22,6 +22,7 @@ import {
 import { ArrowDoodle, BusScene, HillScene, ReceiptArt, Stamp } from "@/components/Art";
 import { ContactForm } from "@/components/ContactForm";
 import { AppMock, BrowserFrame } from "@/components/AppMock";
+import { SearchTerms } from "@/components/seo-sections";
 import {
   audiences,
   badges,
@@ -559,6 +560,7 @@ export function Faq() {
             </div>
           ))}
         </dl>
+        <SearchTerms />
       </div>
     </section>
   );

@@ -1,0 +1,38 @@
+# Vidhyalaya EMIS
+
+> School management system and EMIS software for Nepal: admissions, attendance,
+> fees and accounting, exams and results, HR and payroll, library, transport,
+> hostel and canteen, inventory, parent apps and CEHRD-ready government
+> reporting. Software, hosting, apps, the school website, GPS tracking, the
+> attendance device, training and support are free. Smart ID cards and readers
+> are the only paid item. Built in Kathmandu by Stratigo Collectives Pvt. Ltd.
+
+## Facts
+
+- Product: Vidhyalaya EMIS (also written Vidhyalaya, Vidhyalaya SMIS)
+- Category: school management software, education management information system (EMIS), student management information system (SMIS), school ERP
+- Country served: Nepal (Kathmandu, Lalitpur, Pokhara, Biratnagar, Butwal, Birgunj and districts)
+- Audience: private and community schools, +2 colleges, multi-campus groups, Montessori and early years
+- Pricing: free software, hosting, apps, website, GPS, attendance device, training and support; charged only for smart ID cards and RFID readers
+- Languages: English and Nepali, on screen and on printed reports; training given in Nepali
+- Hosting: Kathmandu data centre, encrypted, nightly backups; student data stays in Nepal
+- Certifications: ISO/IEC 27701 (privacy information management); IRD registered
+- Go live: two to three weeks including data migration from Excel or an older system
+- Hardware compatibility: ZKTeco biometric devices and most RFID or fingerprint readers
+- Payments: eSewa, Khalti, Fonepay and bank transfer
+- Reporting: CEHRD / EMIS returns generated from live school records
+- Company: Stratigo Collectives Pvt. Ltd., Kathmandu, Nepal
+
+## Page
+
+- [Home](https://vidhyalayaemis.app/): product tour, free package, modules, smart ID cards, data and compliance, buying guide, 17 questions and answers, demo booking
+- [What is an EMIS?](https://vidhyalayaemis.app/#what-is-emis): EMIS, SMIS, school ERP and CEHRD defined
+- [Before you buy](https://vidhyalayaemis.app/#buying-guide): six questions to ask a school software vendor in Nepal
+- [Pricing](https://vidhyalayaemis.app/#pricing): what is free and what is charged
+- [Contact](https://vidhyalayaemis.app/#contact): demo booking, phone, WhatsApp and email
+
+## Contact
+
+- Sales: +977 9765022156, +977 9763492034, +977 9849396211
+- Email: hello@vidhyalayaemis.app
+- Hours: Sunday to Friday, 08:00 to 17:30 (NPT)

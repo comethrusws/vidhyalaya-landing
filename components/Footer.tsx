@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Clock, Facebook, LinkedIn, Mail, Phone, YouTube } from "@/components/Icons";
-import { badges, nav, site } from "@/lib/site";
+import { badges, onPageLinks, site } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -12,7 +12,8 @@ export function Footer() {
             {site.name}
           </Link>
           <p className="footer__desc">
-            {site.name} is school management software for Nepal, by {site.legalName}.
+            {site.name} is a school management system and EMIS software for
+            Nepal, by {site.legalName}.
           </p>
           <p className="footer__desc footer__desc--ne" lang="ne">
             विद्यालय व्यवस्थापन सफ्टवेयर, नेपालमा बनेको।
@@ -48,14 +49,11 @@ export function Footer() {
         <nav className="footer__col" aria-label="Footer">
           <h4>On this page</h4>
           <ul>
-            {nav.map((n) => (
+            {onPageLinks.map((n) => (
               <li key={n.href}>
                 <a href={n.href}>{n.label}</a>
               </li>
             ))}
-            <li>
-              <a href="#id-cards">Smart ID cards</a>
-            </li>
           </ul>
         </nav>
 
