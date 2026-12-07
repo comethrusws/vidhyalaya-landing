@@ -121,7 +121,7 @@ export function Product() {
                 opens every morning.
               </>
             }
-            body="One dashboard for what came in, who is absent and who still owes. The same numbers your accountant and your principal read."
+            body="One dashboard for attendance, fees and today's collection."
           />
           <a className="link-arrow" href="#contact">
             Walk through it with us <Arrow size={14} />
@@ -193,7 +193,7 @@ export function FreePackage() {
               Every school, every year.
             </>
           }
-          body="Software, hosting, apps, website, GPS and the attendance machine. Supplied, installed and supported at no cost."
+          body="Software, hosting, apps, website, GPS and the attendance machine, at no cost."
         />
 
         <ul className="free-grid">
@@ -236,7 +236,6 @@ export function Modules() {
           label="Features"
           ne={nepali.features}
           title="Everything the school does, in eleven modules."
-          body="Switch on what you need this term and add the rest as you grow."
         />
 
         <div className="modules">
@@ -271,10 +270,7 @@ export function Fees() {
           <p className="sec-ne" lang="ne">
             {nepali.fees}
           </p>
-          <p className="sec-lede">
-            Publish the structure once. Vidhyalaya handles invoices, part-payments and reminders,
-            and tells you the collection rate before the board asks.
-          </p>
+          <p className="sec-lede">Publish the structure once. Reminders and receipts run themselves.</p>
           <ul className="ticks">
             {feePoints.map((p) => (
               <li key={p}>
@@ -352,10 +348,6 @@ export function Records() {
           <p className="sec-ne" lang="ne">
             {nepali.records}
           </p>
-          <p className="sec-lede">
-            Marks, guardians, fees and bus route live on the same record, so nothing has to be
-            copied twice.
-          </p>
           <ul className="ticks">
             {recordPoints.map((p) => (
               <li key={p}>
@@ -383,10 +375,7 @@ export function StudentCard() {
           <p className="sec-ne" lang="ne">
             {nepali.cards}
           </p>
-          <p className="sec-lede">
-            Printed from the same record: photo, class and a QR the gate reads at drop-off.
-            Attendance, the library, the canteen and the gate, all on one tap.
-          </p>
+          <p className="sec-lede">Photo, class and a QR the gate reads at drop-off.</p>
           <ul className="ticks">
             {cardFeatures.map((p) => (
               <li key={p}>
@@ -429,7 +418,6 @@ export function TechStack() {
           label="Technology"
           ne={nepali.tech}
           title="Hardware you can hold, software it already talks to."
-          body="Vidhyalaya is built around the devices schools in Nepal actually use, not the other way round."
         />
 
         <div className="tech-feature">
@@ -475,9 +463,7 @@ export function AppShowcase() {
           <p className="sec-ne" lang="ne">
             {nepali.app}
           </p>
-          <p className="sec-lede">
-            Free for guardians, teachers and staff. Android and iOS, in Nepali and English.
-          </p>
+          <p className="sec-lede">Free for guardians, teachers and staff.</p>
           <ul className="ticks">
             {appPoints.map((p) => (
               <li key={p}>
@@ -618,7 +604,7 @@ export function Faq() {
           label="FAQ"
           ne={nepali.faq}
           title="The questions principals ask first."
-          body="If yours is not here, call us. A person answers, in Nepali or English."
+          body="If yours is not here, call us. A person answers."
         />
         <dl className="faq">
           {faq.map((item) => (
@@ -647,9 +633,7 @@ export function Contact() {
           <p className="sec-ne" lang="ne">
             {nepali.contact}
           </p>
-          <p className="sec-lede">
-            We&rsquo;ll look at your academic calendar and fee heads, not a slide deck.
-          </p>
+          <p className="sec-lede">We&rsquo;ll look at your academic calendar and fee heads.</p>
           <ArrowDoodle className="contact__doodle" />
         </div>
 

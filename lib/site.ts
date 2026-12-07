@@ -94,17 +94,17 @@ export const trustSchools = [
 ];
 
 export const modules = [
-  { title: "Admissions", body: "First enquiry to student master record.", icon: "user" },
-  { title: "Attendance", body: "Biometric, RFID or app, synced the same minute.", icon: "check" },
-  { title: "Fees & accounting", body: "Invoices, part-payments and receipts.", icon: "wallet" },
-  { title: "Exams & results", body: "Marks entered once, marksheets printed.", icon: "chart" },
-  { title: "HR & payroll", body: "Staff records, leave and salary.", icon: "people" },
-  { title: "Parent app", body: "Fees, notices and results in Nepali.", icon: "chat" },
-  { title: "Library", body: "Issue, return and overdue fines.", icon: "book" },
-  { title: "Transport", body: "Live bus location and boarding alerts.", icon: "bus" },
-  { title: "Hostel & canteen", body: "Rooms, mess billing and wallet top-ups.", icon: "bed" },
-  { title: "Inventory", body: "Assets, stores and re-order alerts.", icon: "box" },
-  { title: "EMIS reporting", body: "CEHRD returns from live data.", icon: "shield" },
+  { title: "Admissions", body: "Enquiry to master record.", icon: "user" },
+  { title: "Attendance", body: "Biometric, RFID or app.", icon: "check" },
+  { title: "Fees & accounting", body: "Invoices, receipts, reminders.", icon: "wallet" },
+  { title: "Exams & results", body: "Marks once, marksheets printed.", icon: "chart" },
+  { title: "HR & payroll", body: "Staff records, leave, salary.", icon: "people" },
+  { title: "Parent app", body: "Notices and results in Nepali.", icon: "chat" },
+  { title: "Library", body: "Issue, return, fines.", icon: "book" },
+  { title: "Transport", body: "Live bus location.", icon: "bus" },
+  { title: "Hostel & canteen", body: "Rooms, mess, wallet.", icon: "bed" },
+  { title: "Inventory", body: "Assets and stores.", icon: "box" },
+  { title: "EMIS reporting", body: "CEHRD returns, live.", icon: "shield" },
 ] as const;
 
 export const audiences = [
@@ -131,16 +131,16 @@ export const audiences = [
 ] as const;
 
 export const feePoints = [
-  "eSewa, Khalti, Fonepay and bank transfer",
-  "Instalments, concessions and late fines",
-  "VAT invoices with IRD-ready ledgers",
-  "Automatic reminders to guardians",
+  "eSewa, Khalti, Fonepay, bank transfer",
+  "Instalments and concessions",
+  "VAT invoices, IRD-ready",
+  "Automatic reminders",
 ];
 
 export const recordPoints = [
-  "One profile from admission to alumni",
-  "Parents, guardians and siblings linked",
-  "Staff roles decide who sees what",
+  "One profile, admission to alumni",
+  "Guardians and siblings linked",
+  "Roles decide who sees what",
 ];
 
 export const compliancePoints = [
@@ -151,45 +151,45 @@ export const compliancePoints = [
 
 /** The free-package hook: the software is free, hardware is what we sell. */
 export const freeItems = [
-  { title: "Free setup & migration", body: "We move your existing records in for you." },
-  { title: "Free cloud hosting", body: "Kathmandu-hosted, nightly backups included." },
-  { title: "Free mobile apps", body: "Guardian, teacher and staff apps, Android & iOS." },
-  { title: "Free school website", body: "A professional site fed by your live data." },
-  { title: "Free GPS tracking", body: "Live bus location on the guardian's phone." },
-  { title: "Free attendance device", body: "Biometric scanner supplied and configured." },
+  { title: "Free setup & migration", body: "We move your records in." },
+  { title: "Free cloud hosting", body: "Kathmandu-hosted, nightly backups." },
+  { title: "Free mobile apps", body: "Guardian, teacher and staff apps." },
+  { title: "Free school website", body: "Fed by your live data." },
+  { title: "Free GPS tracking", body: "Live bus location for guardians." },
+  { title: "Free attendance device", body: "Supplied and configured." },
 ] as const;
 
 export const freeHook = {
   question: "If the software is free, how do we stay in business?",
   answer:
-    "We charge only for the hardware in your students' hands: smart ID cards and the readers behind them. Software, hosting, apps, training and support stay free, for every school, every year.",
+    "We charge only for the hardware in your students' hands: smart ID cards and readers. Software, hosting, apps and training stay free, every year.",
   answerNe: "सफ्टवेयर, होस्टिङ, एप र तालिम निःशुल्क। तिर्नु पर्ने केवल स्मार्ट आईडी कार्ड।",
 } as const;
 
 export const cardFeatures = [
-  "Contactless attendance at the gate",
-  "Access control for campus and hostels",
-  "Library issue and return in one tap",
-  "Canteen and school-store payments",
-  "Photo ID with QR verification",
+  "Attendance at the gate",
+  "Campus and hostel access",
+  "Library in one tap",
+  "Canteen payments",
+  "Photo ID with QR",
 ] as const;
 
 export const techStack = [
   {
     title: "Biometric attendance",
-    body: "Works with ZKTeco fingerprint and RFID readers you may already own.",
+    body: "Works with ZKTeco and most RFID readers.",
   },
   {
     title: "Vidhyalaya EMIS cloud",
-    body: "Hosted in Kathmandu, encrypted, backed up nightly and monitored.",
+    body: "Kathmandu-hosted, encrypted, nightly backups.",
   },
   {
     title: "Smart ID cards",
-    body: "Printed at your front desk from the same student record.",
+    body: "Printed at your front desk from one record.",
   },
   {
     title: "Payments & SMS",
-    body: "eSewa, Khalti and Fonepay in, SMS and push notices out.",
+    body: "eSewa, Khalti, Fonepay in. SMS and push out.",
   },
 ] as const;
 
@@ -207,41 +207,41 @@ export const techImages = [
 ] as const;
 
 export const appPoints = [
-  "Fees, receipts and outstanding balance",
-  "Results the day marks are approved",
-  "Notices, holidays and event alerts",
-  "Live bus location and boarding alerts",
-  "Available in Nepali and English",
+  "Fees and receipts",
+  "Results same day",
+  "Notices and alerts",
+  "Live bus location",
+  "Nepali and English",
 ];
 
 export const faq = [
   {
     q: "Is Vidhyalaya EMIS really free?",
-    a: "Yes. The software, hosting, mobile apps, school website, training and support are free for every school and college. We charge only for smart ID cards and readers: the hardware your students carry.",
+    a: "Yes. Software, hosting, apps, website, training and support are free. Only smart ID cards and readers are charged.",
   },
   {
     q: "How long does it take to go live?",
-    a: "Most schools are live in two to three weeks. We migrate your existing records, sit with your office staff for training in Nepali, and stay on call through the first fee cycle.",
+    a: "Two to three weeks for most schools, with migration and Nepali-language training included.",
   },
   {
     q: "Where is our data stored?",
-    a: "In a Kathmandu data centre, encrypted, with nightly backups. Your records never leave Nepal, and the Individual Privacy Act, 2075 governs how they are handled.",
+    a: "In a Kathmandu data centre, encrypted, with nightly backups. It never leaves Nepal.",
   },
   {
     q: "Does it work with the attendance machines we already have?",
-    a: "Usually, yes. Vidhyalaya works with ZKTeco and most RFID or fingerprint readers. If yours is not on the list, we supply and configure a device at no cost.",
+    a: "Usually yes. Vidhyalaya works with ZKTeco and most RFID or fingerprint readers.",
   },
   {
     q: "Can parents pay fees online?",
-    a: "Yes. eSewa, Khalti, Fonepay and bank transfer. Invoices, instalments and receipts are automatic, and reminders go out without anyone chasing.",
+    a: "Yes: eSewa, Khalti, Fonepay and bank transfer, with automatic receipts and reminders.",
   },
   {
     q: "Does it produce CEHRD / EMIS returns?",
-    a: "Government-format reports are generated from your live data, so the annual return is an export, not a month of paperwork.",
+    a: "Government-format reports generate from live data, so the return is an export, not paperwork.",
   },
   {
     q: "What if the internet goes down?",
-    a: "Attendance and fee receipts keep working offline and sync when the line returns. Your dashboard catches up on its own.",
+    a: "Attendance and receipts keep working offline and sync when the line returns.",
   },
 ] as const;
 

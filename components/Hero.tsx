@@ -1,6 +1,5 @@
 import { heroStats, nepali, site } from "@/lib/site";
 import { Arrow } from "@/components/Icons";
-import { Squiggle } from "@/components/Art";
 import { AppMock, BrowserFrame } from "@/components/AppMock";
 
 export function Hero() {
@@ -13,19 +12,11 @@ export function Hero() {
             Education management, made in Nepal
           </p>
 
-          <h1 className="hero__title">
-            Run the whole school
-            <br />
-            from <span className="marked">one screen<Squiggle /></span>
+          <h1 className="hero__title hero__title--ne" lang="ne">
+            {nepali.heroTitle}
           </h1>
 
-          <p className="hero__ne hero__ne--title" lang="ne">
-            {nepali.heroTitle}
-          </p>
-
-          <p className="hero__lede">
-            One school management system for admissions, attendance, fees, exams and reporting.
-          </p>
+          <p className="hero__sub">School management software for Nepal</p>
 
           <div className="hero__cta">
             <a className="btn btn--ink" href="#contact">
