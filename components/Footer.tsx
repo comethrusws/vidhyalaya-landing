@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Clock, Facebook, LinkedIn, Mail, Phone, Pin, YouTube } from "@/components/Icons";
+import { Clock, Facebook, LinkedIn, Mail, Phone, YouTube } from "@/components/Icons";
 import { badges, nav, site } from "@/lib/site";
 
 export function Footer() {
@@ -72,12 +72,6 @@ export function Footer() {
               <a href={site.contact.salesPhones[0].href}>
                 <Phone size={13} />
                 {site.contact.salesPhones[0].display}
-              </a>
-            </li>
-            <li>
-              <a href={site.contact.mapUrl} target="_blank" rel="noopener noreferrer">
-                <Pin size={13} />
-                {site.contact.addressLine2}
               </a>
             </li>
             <li>

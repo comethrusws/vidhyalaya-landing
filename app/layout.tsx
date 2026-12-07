@@ -121,7 +121,6 @@ const orgJsonLd = {
   logo: `${site.domain}/icon.svg`,
   description,
   email: site.contact.email,
-  telephone: site.contact.officePhone,
   parentOrganization: {
     "@type": "Organization",
     name: site.parent.name,
@@ -129,32 +128,15 @@ const orgJsonLd = {
     url: site.parent.url,
   },
   foundingDate: "2012",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: site.contact.addressLine1,
-    addressLocality: "Lalitpur",
-    addressRegion: "Bagmati Province",
-    postalCode: "44700",
-    addressCountry: "NP",
-  },
   areaServed: { "@type": "Country", name: "Nepal" },
   sameAs: [site.socials.facebook, site.socials.linkedin, site.socials.youtube],
-  contactPoint: [
-    ...site.contact.salesPhones.map((p) => ({
-      "@type": "ContactPoint",
-      telephone: p.display,
-      contactType: "sales",
-      areaServed: "NP",
-      availableLanguage: ["en", "ne"],
-    })),
-    {
-      "@type": "ContactPoint",
-      telephone: site.contact.officePhone,
-      contactType: "customer support",
-      areaServed: "NP",
-      availableLanguage: ["en", "ne"],
-    },
-  ],
+  contactPoint: site.contact.salesPhones.map((p) => ({
+    "@type": "ContactPoint",
+    telephone: p.display,
+    contactType: "sales",
+    areaServed: "NP",
+    availableLanguage: ["en", "ne"],
+  })),
 };
 
 const websiteJsonLd = {

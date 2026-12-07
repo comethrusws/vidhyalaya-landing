@@ -13,7 +13,6 @@ import {
   Mail,
   People,
   Phone,
-  Pin,
   Shield,
   Spark,
   User,
@@ -59,24 +58,16 @@ const iconMap = {
 } as const;
 
 function SectionHead({
-  index,
-  label,
   title,
   body,
   ne,
 }: {
-  index: string;
-  label: string;
   title: ReactNode;
   body?: string;
   ne?: string;
 }) {
   return (
     <header className="sec-head">
-      <p className="eyebrow">
-        <span>{index}</span>
-        {label}
-      </p>
       <h2 className="sec-title">{title}</h2>
       {ne ? (
         <p className="sec-ne" lang="ne">
@@ -111,8 +102,6 @@ export function Product() {
       <div className="wrap">
         <div className="product__intro">
           <SectionHead
-            index="01"
-            label="Product"
             ne={nepali.product}
             title={
               <>
@@ -183,8 +172,6 @@ export function FreePackage() {
     <section className="section section--sage" id="pricing">
       <div className="wrap">
         <SectionHead
-          index="02"
-          label="Pricing"
           ne={nepali.pricing}
           title={
             <>
@@ -232,8 +219,6 @@ export function Modules() {
     <section className="section" id="features">
       <div className="wrap">
         <SectionHead
-          index="03"
-          label="Features"
           ne={nepali.features}
           title="Everything the school does, in eleven modules."
         />
@@ -263,9 +248,6 @@ export function Fees() {
     <section className="section section--sage">
       <div className="wrap split">
         <div className="split__copy">
-          <p className="eyebrow">
-            <span>05</span>Fees
-          </p>
           <h2 className="sec-title">Fee day, without the queue.</h2>
           <p className="sec-ne" lang="ne">
             {nepali.fees}
@@ -341,9 +323,6 @@ export function Records() {
         </div>
 
         <div className="split__copy">
-          <p className="eyebrow">
-            <span>06</span>Records
-          </p>
           <h2 className="sec-title">Every child, one file.</h2>
           <p className="sec-ne" lang="ne">
             {nepali.records}
@@ -368,9 +347,6 @@ export function StudentCard() {
     <section className="section section--sage" id="id-cards">
       <div className="wrap split">
         <div className="split__copy">
-          <p className="eyebrow">
-            <span>04</span>Smart ID cards
-          </p>
           <h2 className="sec-title">One card runs the whole day.</h2>
           <p className="sec-ne" lang="ne">
             {nepali.cards}
@@ -414,8 +390,6 @@ export function TechStack() {
     <section className="section">
       <div className="wrap">
         <SectionHead
-          index="07"
-          label="Technology"
           ne={nepali.tech}
           title="Hardware you can hold, software it already talks to."
         />
@@ -456,9 +430,6 @@ export function AppShowcase() {
     <section className="section section--sage">
       <div className="wrap split">
         <div className="split__copy">
-          <p className="eyebrow">
-            <span>08</span>Mobile app
-          </p>
           <h2 className="sec-title">The school, in every guardian&rsquo;s pocket.</h2>
           <p className="sec-ne" lang="ne">
             {nepali.app}
@@ -524,9 +495,6 @@ export function Compliance() {
     <section className="section section--tight" id="compliance">
       <div className="wrap compliance">
         <div className="compliance__copy">
-          <p className="eyebrow">
-            <span>10</span>Trust
-          </p>
           <h2 className="sec-title">Certified, registered, hosted here.</h2>
           <p className="sec-ne" lang="ne">
             {nepali.compliance}
@@ -575,7 +543,10 @@ export function Audiences() {
   return (
     <section className="section section--sage">
       <div className="wrap">
-        <SectionHead index="09" label="Who it's for" ne={nepali.audiences} title="Built for the school you actually run." />
+        <SectionHead
+          ne={nepali.audiences}
+          title="Built for the school you actually run."
+        />
         <div className="audiences">
           {audiences.map((a) => (
             <article className="audience" key={a.title}>
@@ -600,8 +571,6 @@ export function Faq() {
     <section className="section" id="faq">
       <div className="wrap">
         <SectionHead
-          index="11"
-          label="FAQ"
           ne={nepali.faq}
           title="The questions principals ask first."
           body="If yours is not here, call us. A person answers."
@@ -626,9 +595,6 @@ export function Contact() {
     <section className="section contact" id="contact">
       <div className="wrap">
         <div className="contact__head">
-          <p className="eyebrow">
-            <span>12</span>Contact
-          </p>
           <h2 className="sec-title">Book a demo, or just call.</h2>
           <p className="sec-ne" lang="ne">
             {nepali.contact}
@@ -679,32 +645,6 @@ export function Contact() {
                 <strong>{c.email}</strong>
               </span>
             </a>
-
-            <div className="info-row-group">
-              <a
-                className="info-row"
-                href={c.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="info-row__icon">
-                  <Pin size={15} />
-                </span>
-                <span>
-                  <em>Office</em>
-                  <strong>{c.addressLine2}</strong>
-                  <i>{c.addressLine1}</i>
-                </span>
-              </a>
-              <div className="info-row">
-                <span className="info-row__icon" />
-                <span>
-                  <i>
-                    <a href={c.officePhoneHref}>{c.officePhone}</a>
-                  </i>
-                </span>
-              </div>
-            </div>
 
             <p className="contact__hours">
               <Clock size={13} />

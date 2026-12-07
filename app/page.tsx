@@ -70,16 +70,8 @@ const localBusinessJsonLd = {
   name: site.legalName,
   image: `${site.domain}/icon.svg`,
   url: site.domain,
-  telephone: site.contact.officePhone,
   email: site.contact.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: `${site.contact.addressLine1}, ${site.contact.addressLine2}`,
-    addressLocality: "Lalitpur",
-    addressRegion: "Bagmati Province",
-    postalCode: "44700",
-    addressCountry: "NP",
-  },
+  telephone: site.contact.salesPhones[0].display,
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",

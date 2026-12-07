@@ -59,8 +59,8 @@ export function Header() {
             {item.label}
           </a>
         ))}
-        <a href={site.contact.officePhoneHref} onClick={() => setOpen(false)}>
-          Call {site.contact.officePhone}
+        <a href={site.contact.salesPhones[0].href} onClick={() => setOpen(false)}>
+          Call {site.contact.salesPhones[0].display}
         </a>
         <a className="btn btn--ink btn--block" href="#contact" onClick={() => setOpen(false)}>
           Book a free demo <Arrow size={15} />
