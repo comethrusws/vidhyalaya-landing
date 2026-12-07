@@ -2943,13 +2943,22 @@ section[id] {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  font-size: 13px;
+  gap: 16px;
+  font-size: 14px;
   color: var(--ink-faint);
+}
+
+.footer__bottom-inner > p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .footer__bottom-inner a {
   color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .footer__bottom-inner a:hover {
@@ -3086,7 +3095,7 @@ section[id] {
    Footer — Stratigo wordmark in bottom bar
 ================================================================ */
 .footer__parent-logo {
-  height: 20px;
+  height: 32px;
   width: auto;
   vertical-align: middle;
 }

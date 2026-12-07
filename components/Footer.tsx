@@ -104,7 +104,11 @@ export function Footer() {
         <div className="wrap footer__bottom-inner">
           <p>
             A{" "}
-            <a href={site.parent.url} target="_blank" rel="noopener noreferrer">
+            <a
+              href={site.parent.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Image
                 src={site.parent.logo}
                 alt={site.parent.name}
@@ -112,7 +116,8 @@ export function Footer() {
                 height={site.parent.logoHeight}
                 className="footer__parent-logo"
               />
-            </a>
+            </a>{" "}
+            Company
           </p>
           <p>
             &copy; {new Date().getFullYear()} {site.legalName}. All rights reserved.
