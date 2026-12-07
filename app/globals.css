@@ -2824,9 +2824,10 @@ section[id] {
    Footer (compact, real links only)
 ================================================================ */
 .footer {
-  background: var(--green-900);
-  color: #efe9db;
+  background: #ffffff;
+  color: var(--ink);
   padding: 64px 0 0;
+  border-top: 1px solid var(--line);
 }
 
 .footer__grid {
@@ -2840,6 +2841,7 @@ section[id] {
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.02em;
+  color: var(--green-900);
 }
 
 .footer__desc {
@@ -2847,7 +2849,7 @@ section[id] {
   max-width: 34ch;
   font-size: 14px;
   line-height: 1.6;
-  color: rgba(239, 233, 219, 0.72);
+  color: var(--ink-soft);
 }
 
 .footer__desc--ne {
@@ -2868,14 +2870,14 @@ section[id] {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(239, 233, 219, 0.25);
-  color: rgba(239, 233, 219, 0.85);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .footer__socials a:hover {
-  border-color: var(--ochre);
-  color: var(--ochre);
+  border-color: var(--green-600);
+  color: var(--green-600);
 }
 
 .footer__col h4 {
@@ -2883,7 +2885,7 @@ section[id] {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  color: rgba(239, 233, 219, 0.55);
+  color: var(--ink-faint);
 }
 
 .footer__col ul {
@@ -2895,12 +2897,12 @@ section[id] {
 
 .footer__col a {
   font-size: 14px;
-  color: rgba(239, 233, 219, 0.85);
+  color: var(--ink-soft);
   transition: color 0.2s ease;
 }
 
 .footer__col a:hover {
-  color: var(--ochre);
+  color: var(--green-600);
 }
 
 .footer__contact a,
@@ -2909,13 +2911,13 @@ section[id] {
   align-items: baseline;
   gap: 8px;
   font-size: 14px;
-  color: rgba(239, 233, 219, 0.85);
+  color: var(--ink-soft);
 }
 
 .footer__contact svg {
   flex: none;
   transform: translateY(2px);
-  color: rgba(239, 233, 219, 0.5);
+  color: var(--ink-faint);
 }
 
 .footer__badge-row {
@@ -2928,11 +2930,11 @@ section[id] {
   width: auto;
   height: 44px;
   object-fit: contain;
-  opacity: 0.9;
+  opacity: 1;
 }
 
 .footer__bottom {
-  border-top: 1px solid rgba(239, 233, 219, 0.15);
+  border-top: 1px solid var(--line);
   padding: 20px 0;
 }
 
@@ -2943,15 +2945,15 @@ section[id] {
   justify-content: space-between;
   gap: 10px;
   font-size: 13px;
-  color: rgba(239, 233, 219, 0.6);
+  color: var(--ink-faint);
 }
 
 .footer__bottom-inner a {
-  color: rgba(239, 233, 219, 0.85);
+  color: var(--ink-soft);
 }
 
 .footer__bottom-inner a:hover {
-  color: var(--ochre);
+  color: var(--green-600);
 }
 
 @media (max-width: 960px) {
