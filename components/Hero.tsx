@@ -1,6 +1,6 @@
-import { nepali } from "@/lib/site";
+import Image from "next/image";
+import { heroImage, nepali } from "@/lib/site";
 import { Arrow } from "@/components/Icons";
-import { AppMock, BrowserFrame } from "@/components/AppMock";
 
 export function Hero() {
   return (
@@ -31,10 +31,16 @@ export function Hero() {
         </div>
 
         <div className="hero__shot">
-          <BrowserFrame>
-            <AppMock screen="dashboard" />
-          </BrowserFrame>
-          <p className="hero__caption">Live dashboard, sample school data</p>
+          <Image
+            src={heroImage.image}
+            alt={heroImage.alt}
+            width={heroImage.width}
+            height={heroImage.height}
+            priority
+            sizes="(max-width: 960px) 92vw, 560px"
+            className="hero__img"
+          />
+          <p className="hero__caption">Admissions, attendance, fees and results, one dashboard</p>
         </div>
       </div>
     </section>

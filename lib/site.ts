@@ -38,6 +38,14 @@ export const site = {
   },
 } as const;
 
+/** Hero illustration shown in place of a live product shot. */
+export const heroImage = {
+  image: "/hero/dashboard.jpg",
+  width: 1184,
+  height: 880,
+  alt: "Illustration of the Vidhyalaya EMIS dashboard with attendance charts, fee collection graphs and student records",
+} as const;
+
 export const nav = [
   { label: "Product", href: "#product" },
   { label: "Pricing", href: "#pricing" },
