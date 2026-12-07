@@ -40,7 +40,6 @@ export function Hero() {
             sizes="(max-width: 960px) 92vw, 560px"
             className="hero__img"
           />
-          <p className="hero__caption">Admissions, attendance, fees and results, one dashboard</p>
         </div>
       </div>
     </section>

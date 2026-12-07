@@ -33,8 +33,10 @@ import {
   freeItems,
   appPoints,
   idCard,
+  appImage,
   modules,
   nepali,
+  paidItem,
   recordPoints,
   site,
   techImages,
@@ -169,13 +171,26 @@ export function FreePackage() {
         <ul className="free-grid">
           {freeItems.map((f) => (
             <li className="free-card" key={f.title}>
-              <span className="free-card__check">
-                <Check size={12} />
+              <span className="free-card__top">
+                <span className="free-card__check">
+                  <Check size={12} />
+                </span>
+                <span className="free-card__chip">Free</span>
               </span>
               <h3>{f.title}</h3>
               <p>{f.body}</p>
             </li>
           ))}
+          <li className="free-card free-card--paid">
+            <span className="free-card__top">
+              <span className="free-card__check free-card__check--paid">
+                <Spark size={12} />
+              </span>
+              <span className="free-card__chip free-card__chip--paid">Paid</span>
+            </span>
+            <h3>{paidItem.title}</h3>
+            <p>{paidItem.body}</p>
+          </li>
         </ul>
 
         <div className="free-hook">
@@ -330,6 +345,10 @@ export function StudentCard() {
     <section data-reveal className="section section--sage" id="id-cards">
       <div className="wrap split">
         <div className="split__copy">
+          <p className="chip chip--paid">
+            <Spark size={11} />
+            Paid add-on
+          </p>
           <h2 className="sec-title">One card runs the whole day.</h2>
           <p className="sec-ne" lang="ne">
             {nepali.cards}
@@ -432,40 +451,14 @@ export function AppShowcase() {
         </div>
 
         <div className="split__shot">
-          <div className="phone">
-            <div className="phone__notch" />
-            <div className="phone__screen">
-              <p className="phone__title">Notices</p>
-              <div className="phone__note">
-                <span className="phone__dot phone__dot--green" />
-                <span>
-                  <strong>Fee receipt · NPR 3,150</strong>
-                  <em>Tuition fee, Term 2, paid via eSewa</em>
-                </span>
-              </div>
-              <div className="phone__note">
-                <span className="phone__dot phone__dot--amber" />
-                <span>
-                  <strong>Bus arrived at gate</strong>
-                  <em>Route 4 · 3:42 PM · Aarav boarded</em>
-                </span>
-              </div>
-              <div className="phone__note">
-                <span className="phone__dot phone__dot--blue" />
-                <span>
-                  <strong>Results published</strong>
-                  <em>Term 1 report card is ready to view</em>
-                </span>
-              </div>
-              <div className="phone__note">
-                <span className="phone__dot phone__dot--green" />
-                <span>
-                  <strong>Attendance · Present</strong>
-                  <em>Marked at the gate, 9:58 AM</em>
-                </span>
-              </div>
-            </div>
-          </div>
+          <Image
+            src={appImage.image}
+            alt={appImage.alt}
+            width={appImage.width}
+            height={appImage.height}
+            sizes="(max-width: 860px) 88vw, 420px"
+            className="appshot"
+          />
         </div>
       </div>
     </section>

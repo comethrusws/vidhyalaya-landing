@@ -154,6 +154,11 @@ export const freeHook = {
   answerNe: "सफ्टवेयर, होस्टिङ, एप र तालिम निःशुल्क। तिर्नु पर्ने केवल स्मार्ट आईडी कार्ड।",
 } as const;
 
+export const paidItem = {
+  title: "Smart ID card",
+  body: "Attendance, gate, library and canteen. The only thing you pay for.",
+} as const;
+
 export const cardFeatures = [
   "Attendance at the gate",
   "Campus and hostel access",
@@ -193,6 +198,13 @@ export const techImages = [
     caption: "Live bus route and arrival alerts, on the guardian's phone",
   },
 ] as const;
+
+export const appImage = {
+  image: "/app/phone.jpg",
+  width: 1024,
+  height: 1024,
+  alt: "Illustration of a hand holding a phone running the Vidhyalaya guardian app with fee status and school notifications",
+} as const;
 
 export const appPoints = [
   "Fees and receipts",

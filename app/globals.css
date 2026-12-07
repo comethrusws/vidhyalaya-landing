@@ -237,15 +237,15 @@ button {
   position: sticky;
   top: 0;
   z-index: 40;
-  border-bottom: 1px solid transparent;
-  background: rgba(247, 244, 236, 0.72);
+  border-bottom: 1px solid rgba(239, 233, 219, 0.14);
+  background: rgba(11, 42, 29, 0.88);
   backdrop-filter: blur(10px);
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .header.is-stuck {
-  background: rgba(247, 244, 236, 0.94);
-  border-bottom-color: var(--line-soft);
+  background: rgba(11, 42, 29, 0.97);
+  border-bottom-color: rgba(239, 233, 219, 0.22);
 }
 
 .header__inner {
@@ -268,7 +268,7 @@ button {
   font-size: 9px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: rgba(239, 233, 219, 0.55);
 }
 
 .logo {
@@ -280,17 +280,18 @@ button {
 .logo__mark {
   width: 27px;
   height: 23px;
-  color: var(--green-800);
+  color: #a8d3b9;
 }
 
 .logo__word {
   font-size: 19px;
   font-weight: 650;
   letter-spacing: -0.04em;
+  color: #ffffff;
 }
 
 .logo__word span {
-  color: var(--clay);
+  color: #a8d3b9;
 }
 
 .nav {
@@ -303,7 +304,7 @@ button {
 .nav__link {
   position: relative;
   font-size: 14px;
-  color: var(--ink-soft);
+  color: rgba(239, 233, 219, 0.82);
   padding: 4px 0;
   transition: color 0.16s ease;
 }
@@ -320,7 +321,7 @@ button {
 }
 
 .nav__link:hover {
-  color: var(--ink);
+  color: #ffffff;
 }
 
 .nav__link:hover::after {
@@ -339,12 +340,12 @@ button {
   align-items: center;
   gap: 7px;
   font-size: 13.6px;
-  color: var(--ink-soft);
+  color: rgba(239, 233, 219, 0.82);
   font-variant-numeric: tabular-nums;
 }
 
 .header__phone:hover {
-  color: var(--ink);
+  color: #ffffff;
 }
 
 .menu-toggle {
@@ -353,11 +354,16 @@ button {
   justify-content: center;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(239, 233, 219, 0.3);
   border-radius: 9px;
   background: transparent;
-  color: var(--ink);
+  color: #efe9db;
   cursor: pointer;
+}
+
+.header .btn--ink {
+  background: #ffffff;
+  color: var(--green-900);
 }
 
 .mobile-nav {
@@ -2831,8 +2837,8 @@ button {
     flex-direction: column;
     gap: 4px;
     padding: 12px 28px 22px;
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
+    background: var(--green-900);
+    border-bottom: 1px solid rgba(239, 233, 219, 0.18);
   }
 
   .mobile-nav[data-open="true"] {
@@ -2842,7 +2848,8 @@ button {
   .mobile-nav > a {
     padding: 10px 2px;
     font-size: 15px;
-    border-bottom: 1px solid var(--line-soft);
+    color: rgba(239, 233, 219, 0.85);
+    border-bottom: 1px solid rgba(239, 233, 219, 0.14);
   }
 
   .mobile-nav .btn {
@@ -3133,86 +3140,6 @@ button {
   font-size: 13.4px;
   line-height: 1.55;
   color: var(--ink-soft);
-}
-
-/* ================================================================
-   Mobile app phone mock
-================================================================ */
-.phone {
-  width: min(320px, 88%);
-  margin-inline: auto;
-  padding: 14px 12px 18px;
-  background: var(--green-900);
-  border-radius: 34px;
-  box-shadow: var(--shadow);
-}
-
-.phone__notch {
-  width: 92px;
-  height: 5px;
-  margin: 0 auto 12px;
-  border-radius: 999px;
-  background: rgba(239, 233, 219, 0.28);
-}
-
-.phone__screen {
-  background: var(--paper-2);
-  border-radius: 22px;
-  padding: 18px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.phone__title {
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-faint);
-}
-
-.phone__note {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  padding: 11px 12px;
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius-sm);
-  background: var(--paper-2);
-}
-
-.phone__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  margin-top: 6px;
-  flex: none;
-}
-
-.phone__dot--green {
-  background: var(--primary);
-}
-
-.phone__dot--amber {
-  background: var(--ochre);
-}
-
-.phone__dot--blue {
-  background: #4a7cc9;
-}
-
-.phone__note strong {
-  display: block;
-  font-size: 13px;
-  letter-spacing: -0.01em;
-}
-
-.phone__note em {
-  display: block;
-  font-style: normal;
-  font-size: 12px;
-  color: var(--ink-faint);
 }
 
 /* ================================================================
@@ -3584,8 +3511,63 @@ section[id] {
 .hero__img {
   width: 100%;
   height: auto;
+}
+
+/* ================================================================
+   Free / paid chips
+================================================================ */
+.free-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.free-card__check--paid {
+  background: rgba(207, 154, 74, 0.16);
+  color: var(--ochre);
+}
+
+.free-card__chip,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.free-card__chip {
+  background: var(--green-100);
+  color: var(--green-700);
+}
+
+.free-card__chip--paid,
+.chip--paid {
+  background: rgba(207, 154, 74, 0.16);
+  color: #8a5a22;
+}
+
+.free-card--paid {
+  border: 1.5px dashed rgba(207, 154, 74, 0.55);
+  background: #fffdf8;
+}
+
+.split__copy .chip--paid {
+  margin-bottom: 14px;
+}
+
+/* ================================================================
+   App phone image
+================================================================ */
+.appshot {
+  width: 100%;
+  height: auto;
+  max-width: 420px;
+  margin-inline: auto;
   border-radius: var(--radius);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  background: #fff;
 }
