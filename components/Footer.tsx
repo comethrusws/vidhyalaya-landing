@@ -1,179 +1,124 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import { Facebook, LinkedIn, YouTube } from "@/components/Icons";
-import { badges, modules, nav, site } from "@/lib/site";
+import Link from "next/link";
+import Image from "next/image";
+import { Clock, Facebook, LinkedIn, Mail, Phone, Pin, YouTube } from "@/components/Icons";
+import { badges, nav, site } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="bg-hero-background text-foreground py-16">
-      <div className="max-w-7xl w-full mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-10">
-        
-        {/* Brand Section */}
-        <div className="lg:col-span-2">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="text-2xl font-semibold text-primary">{site.name}</span>
+    <footer className="footer">
+      <div className="wrap footer__grid">
+        <div className="footer__brand">
+          <Link href="/" className="footer__logo">
+            {site.name}
           </Link>
-          <p className="mt-4 text-foreground-accent max-w-sm text-[15px] leading-relaxed">
-            Nepal's school management software — admissions, attendance, fees, exams, payroll and government reporting in one platform.
+          <p className="footer__desc">
+            {site.name} is school management software for Nepal, by {site.legalName}.
           </p>
-
-          {/* Contact Info */}
-          <div className="mt-6 space-y-2 text-[14px]">
-            <a 
-              href={`mailto:${site.contact.email}`} 
-              className="block text-foreground-accent hover:text-primary transition-colors"
-            >
-              Email: {site.contact.email}
-            </a>
-            <a 
-              href={site.contact.officePhoneHref} 
-              className="block text-foreground-accent hover:text-primary transition-colors"
-            >
-              Phone: {site.contact.officePhone}
-            </a>
-          </div>
-
-          {/* Social Links */}
-          <div className="flex items-center gap-3 mt-6">
-            <a 
-              href={site.socials.facebook} 
-              aria-label="Facebook" 
-              target="_blank" 
+          <p className="footer__desc footer__desc--ne" lang="ne">
+            विद्यालय व्यवस्थापन सफ्टवेयर, नेपालमा बनेको।
+          </p>
+          <div className="footer__socials">
+            <a
+              href={site.socials.facebook}
+              aria-label="Facebook"
+              target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full border border-foreground-accent/20 flex items-center justify-center text-foreground-accent hover:border-primary hover:text-primary transition-all"
             >
               <Facebook size={16} />
             </a>
-            <a 
-              href={site.socials.linkedin} 
-              aria-label="LinkedIn" 
-              target="_blank" 
+            <a
+              href={site.socials.linkedin}
+              aria-label="LinkedIn"
+              target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full border border-foreground-accent/20 flex items-center justify-center text-foreground-accent hover:border-primary hover:text-primary transition-all"
             >
               <LinkedIn size={16} />
             </a>
-            <a 
-              href={site.socials.youtube} 
-              aria-label="YouTube" 
-              target="_blank" 
+            <a
+              href={site.socials.youtube}
+              aria-label="YouTube"
+              target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full border border-foreground-accent/20 flex items-center justify-center text-foreground-accent hover:border-primary hover:text-primary transition-all"
             >
               <YouTube size={16} />
             </a>
           </div>
-
-          {/* Compliance Badges */}
-          <div className="flex gap-6 mt-8">
-            {badges.map((b) => (
-              <div 
-                key={b.key} 
-                className="opacity-80 hover:opacity-100 transition-opacity"
-              >
-                <Image
-                  src={b.image}
-                  alt={b.title}
-                  width={b.width}
-                  height={b.height}
-                  className="w-auto h-12 object-contain"
-                />
-              </div>
-            ))}
-          </div>
         </div>
 
-        {/* Features */}
-        <div>
-          <h4 className="text-base font-semibold mb-4">Features</h4>
-          <ul className="text-foreground-accent text-[15px] space-y-2.5">
-            {modules.slice(0, 6).map((m) => (
-              <li key={m.title}>
-                <a href="#features" className="hover:text-primary transition-colors">{m.title}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Solutions */}
-        <div>
-          <h4 className="text-base font-semibold mb-4">Solutions</h4>
-          <ul className="text-foreground-accent text-[15px] space-y-2.5">
-            <li><a href="#product" className="hover:text-primary transition-colors">Schools</a></li>
-            <li><a href="#product" className="hover:text-primary transition-colors">+2 Colleges</a></li>
-            <li><a href="#product" className="hover:text-primary transition-colors">Multi-campus</a></li>
-            <li><a href="#compliance" className="hover:text-primary transition-colors">Compliance</a></li>
-            <li><a href="#id-cards" className="hover:text-primary transition-colors">ID Cards</a></li>
-          </ul>
-        </div>
-
-        {/* Company */}
-        <div>
-          <h4 className="text-base font-semibold mb-4">Company</h4>
-          <ul className="text-foreground-accent text-[15px] space-y-2.5">
+        <nav className="footer__col" aria-label="Footer">
+          <h4>On this page</h4>
+          <ul>
             {nav.map((n) => (
               <li key={n.href}>
-                <a href={n.href} className="hover:text-primary transition-colors">{n.label}</a>
+                <a href={n.href}>{n.label}</a>
               </li>
             ))}
             <li>
-              <a href={site.parent.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
-                About Stratigo
+              <a href="#id-cards">Smart ID cards</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div className="footer__col">
+          <h4>Contact</h4>
+          <ul className="footer__contact">
+            <li>
+              <a href={`mailto:${site.contact.email}`}>
+                <Mail size={13} />
+                {site.contact.email}
               </a>
+            </li>
+            <li>
+              <a href={site.contact.salesPhones[0].href}>
+                <Phone size={13} />
+                {site.contact.salesPhones[0].display}
+              </a>
+            </li>
+            <li>
+              <a href={site.contact.mapUrl} target="_blank" rel="noopener noreferrer">
+                <Pin size={13} />
+                {site.contact.addressLine2}
+              </a>
+            </li>
+            <li>
+              <span>
+                <Clock size={13} />
+                {site.contact.hours}
+              </span>
             </li>
           </ul>
         </div>
 
-        {/* Legal & Resources */}
-        <div>
-          <h4 className="text-base font-semibold mb-4">Legal</h4>
-          <ul className="text-foreground-accent text-[15px] space-y-2.5">
-            <li><a href="#contact" className="hover:text-primary transition-colors">Terms of Service</a></li>
-            <li><a href="#contact" className="hover:text-primary transition-colors">Privacy Policy</a></li>
-            <li><a href="#contact" className="hover:text-primary transition-colors">Data Processing</a></li>
-          </ul>
-          
-          <h4 className="text-base font-semibold mb-4 mt-8">Resources</h4>
-          <ul className="text-foreground-accent text-[15px] space-y-2.5">
-            <li><a href="#contact" className="hover:text-primary transition-colors">Documentation</a></li>
-            <li><a href="#contact" className="hover:text-primary transition-colors">Support</a></li>
-            <li><a href="#contact" className="hover:text-primary transition-colors">Contact</a></li>
-          </ul>
+        <div className="footer__col footer__badges">
+          <h4>Certifications</h4>
+          <div className="footer__badge-row">
+            {badges.map((b) => (
+              <Image
+                key={b.key}
+                src={b.image}
+                alt={b.title}
+                width={b.width}
+                height={b.height}
+                className="footer__badge"
+              />
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="mt-12 pt-8 border-t border-gray-200">
-        <div className="max-w-7xl w-full mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          {/* Stratigo Attribution */}
-          <div className="flex items-center gap-2.5 text-foreground-accent text-sm">
-            <span>A</span>
-            <a 
-              href={site.parent.url} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="hover:opacity-80 transition-opacity"
-            >
-              <Image
-                src={site.parent.logo}
-                alt={site.parent.name}
-                width={site.parent.logoWidth}
-                height={site.parent.logoHeight}
-                className="w-auto h-7 object-contain"
-              />
-            </a>
-            <span>Company</span>
-          </div>
-
-          {/* Copyright */}
-          <p className="text-foreground-accent text-sm">
+      <div className="footer__bottom">
+        <div className="wrap footer__bottom-inner">
+          <p>
+            A{" "}
+            <a href={site.parent.url} target="_blank" rel="noopener noreferrer">
+              Stratigo
+            </a>{" "}
+            company
+          </p>
+          <p>
             &copy; {new Date().getFullYear()} {site.legalName}. All rights reserved.
           </p>
-
-          {/* Made in Nepal */}
-          <p className="text-foreground-accent text-sm">
-            Made with ❤️ in Nepal
-          </p>
+          <p>Made in Nepal</p>
         </div>
       </div>
     </footer>

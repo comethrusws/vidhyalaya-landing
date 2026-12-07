@@ -1,8 +1,10 @@
 import Image from "next/image";
 import {
   Arrow,
+  BedIcon,
   Bell,
   BookIcon,
+  BoxIcon,
   Bus,
   Chart,
   Check,
@@ -13,6 +15,7 @@ import {
   Phone,
   Pin,
   Shield,
+  Spark,
   User,
   Wallet,
   WhatsApp,
@@ -23,12 +26,20 @@ import { AppMock, BrowserFrame } from "@/components/AppMock";
 import {
   audiences,
   badges,
+  cardFeatures,
   compliancePoints,
+  faq,
   feePoints,
+  freeHook,
+  freeItems,
+  appPoints,
   idCard,
   modules,
+  nepali,
   recordPoints,
   site,
+  techImages,
+  techStack,
   trustSchools,
 } from "@/lib/site";
 import type { ReactNode } from "react";
@@ -42,6 +53,8 @@ const iconMap = {
   chat: Chat,
   book: BookIcon,
   bus: Bus,
+  bed: BedIcon,
+  box: BoxIcon,
   shield: Shield,
 } as const;
 
@@ -50,11 +63,13 @@ function SectionHead({
   label,
   title,
   body,
+  ne,
 }: {
   index: string;
   label: string;
   title: ReactNode;
   body?: string;
+  ne?: string;
 }) {
   return (
     <header className="sec-head">
@@ -63,6 +78,11 @@ function SectionHead({
         {label}
       </p>
       <h2 className="sec-title">{title}</h2>
+      {ne ? (
+        <p className="sec-ne" lang="ne">
+          {ne}
+        </p>
+      ) : null}
       {body ? <p className="sec-lede">{body}</p> : null}
     </header>
   );
@@ -93,6 +113,7 @@ export function Product() {
           <SectionHead
             index="01"
             label="Product"
+            ne={nepali.product}
             title={
               <>
                 The screen your office
@@ -100,7 +121,7 @@ export function Product() {
                 opens every morning.
               </>
             }
-            body="One dashboard for what came in, who is absent and who still owes — the same numbers your accountant and your principal read."
+            body="One dashboard for what came in, who is absent and who still owes. The same numbers your accountant and your principal read."
           />
           <a className="link-arrow" href="#contact">
             Walk through it with us <Arrow size={14} />
@@ -116,7 +137,7 @@ export function Product() {
         <ul className="product__facts">
           <li>
             <span>Setup</span>
-            <strong>Live in 2–3 weeks</strong>
+            <strong>Live in 2 to 3 weeks</strong>
           </li>
           <li>
             <span>Hardware</span>
@@ -157,14 +178,64 @@ export function Benefits() {
 }
 
 /* ------------------------------------------------------------------ */
+export function FreePackage() {
+  return (
+    <section className="section section--sage" id="pricing">
+      <div className="wrap">
+        <SectionHead
+          index="02"
+          label="Pricing"
+          ne={nepali.pricing}
+          title={
+            <>
+              The whole package, free.
+              <br />
+              Every school, every year.
+            </>
+          }
+          body="Software, hosting, apps, website, GPS and the attendance machine. Supplied, installed and supported at no cost."
+        />
+
+        <ul className="free-grid">
+          {freeItems.map((f) => (
+            <li className="free-card" key={f.title}>
+              <span className="free-card__check">
+                <Check size={12} />
+              </span>
+              <h3>{f.title}</h3>
+              <p>{f.body}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="free-hook">
+          <p className="free-hook__q">
+            <Spark size={15} />
+            {freeHook.question}
+          </p>
+          <p className="free-hook__a">{freeHook.answer}</p>
+          <p className="free-hook__ne" lang="ne">
+            {freeHook.answerNe}
+          </p>
+          <a className="link-arrow" href="#contact">
+            Start free, book a demo <Arrow size={14} />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 export function Modules() {
   return (
     <section className="section" id="features">
       <div className="wrap">
         <SectionHead
-          index="02"
+          index="03"
           label="Features"
-          title="Everything the school does, in nine modules."
+          ne={nepali.features}
+          title="Everything the school does, in eleven modules."
           body="Switch on what you need this term and add the rest as you grow."
         />
 
@@ -194,11 +265,14 @@ export function Fees() {
       <div className="wrap split">
         <div className="split__copy">
           <p className="eyebrow">
-            <span>03</span>Fees
+            <span>05</span>Fees
           </p>
           <h2 className="sec-title">Fee day, without the queue.</h2>
+          <p className="sec-ne" lang="ne">
+            {nepali.fees}
+          </p>
           <p className="sec-lede">
-            Publish the structure once. Vidhyalaya handles invoices, part-payments and reminders —
+            Publish the structure once. Vidhyalaya handles invoices, part-payments and reminders,
             and tells you the collection rate before the board asks.
           </p>
           <ul className="ticks">
@@ -272,11 +346,14 @@ export function Records() {
 
         <div className="split__copy">
           <p className="eyebrow">
-            <span>04</span>Records
+            <span>06</span>Records
           </p>
           <h2 className="sec-title">Every child, one file.</h2>
+          <p className="sec-ne" lang="ne">
+            {nepali.records}
+          </p>
           <p className="sec-lede">
-            Marks, guardians, fees and bus route live on the same record — so nothing has to be
+            Marks, guardians, fees and bus route live on the same record, so nothing has to be
             copied twice.
           </p>
           <ul className="ticks">
@@ -300,26 +377,27 @@ export function StudentCard() {
       <div className="wrap split">
         <div className="split__copy">
           <p className="eyebrow">
-            <span>05</span>ID cards
+            <span>04</span>Smart ID cards
           </p>
-          <h2 className="sec-title">A card the gate can read.</h2>
+          <h2 className="sec-title">One card runs the whole day.</h2>
+          <p className="sec-ne" lang="ne">
+            {nepali.cards}
+          </p>
           <p className="sec-lede">
-            Printed from the same record — photo, class and a QR the gate scans at drop-off.
+            Printed from the same record: photo, class and a QR the gate reads at drop-off.
+            Attendance, the library, the canteen and the gate, all on one tap.
           </p>
           <ul className="ticks">
-            <li>
-              <Check size={13} />
-              Front desk prints, nothing to design
-            </li>
-            <li>
-              <Check size={13} />
-              QR marks the student present
-            </li>
-            <li>
-              <Check size={13} />
-              Reissued when a class changes
-            </li>
+            {cardFeatures.map((p) => (
+              <li key={p}>
+                <Check size={13} />
+                {p}
+              </li>
+            ))}
           </ul>
+          <a className="link-arrow" href="#pricing">
+            Cards come with the free package <Arrow size={14} />
+          </a>
         </div>
 
         <figure className="card-figure">
@@ -342,15 +420,131 @@ export function StudentCard() {
 }
 
 /* ------------------------------------------------------------------ */
+export function TechStack() {
+  return (
+    <section className="section">
+      <div className="wrap">
+        <SectionHead
+          index="07"
+          label="Technology"
+          ne={nepali.tech}
+          title="Hardware you can hold, software it already talks to."
+          body="Vidhyalaya is built around the devices schools in Nepal actually use, not the other way round."
+        />
+
+        <div className="tech-feature">
+          <div className="tech-figures">
+            {techImages.map((t) => (
+              <figure className="tech-figure" key={t.image}>
+                <Image
+                  src={t.image}
+                  alt={t.alt}
+                  width={1024}
+                  height={1024}
+                  sizes="(max-width: 860px) 88vw, 420px"
+                />
+                <figcaption>{t.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <ul className="tech tech--stacked">
+            {techStack.map((t) => (
+              <li className="tech__item" key={t.title}>
+                <h3>{t.title}</h3>
+                <p>{t.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+export function AppShowcase() {
+  return (
+    <section className="section section--sage">
+      <div className="wrap split">
+        <div className="split__copy">
+          <p className="eyebrow">
+            <span>08</span>Mobile app
+          </p>
+          <h2 className="sec-title">The school, in every guardian&rsquo;s pocket.</h2>
+          <p className="sec-ne" lang="ne">
+            {nepali.app}
+          </p>
+          <p className="sec-lede">
+            Free for guardians, teachers and staff. Android and iOS, in Nepali and English.
+          </p>
+          <ul className="ticks">
+            {appPoints.map((p) => (
+              <li key={p}>
+                <Check size={13} />
+                {p}
+              </li>
+            ))}
+          </ul>
+          <a className="link-arrow" href="#contact">
+            Try the app in the demo <Arrow size={14} />
+          </a>
+        </div>
+
+        <div className="split__shot">
+          <div className="phone">
+            <div className="phone__notch" />
+            <div className="phone__screen">
+              <p className="phone__title">Notices</p>
+              <div className="phone__note">
+                <span className="phone__dot phone__dot--green" />
+                <span>
+                  <strong>Fee receipt · NPR 3,150</strong>
+                  <em>Tuition fee, Term 2, paid via eSewa</em>
+                </span>
+              </div>
+              <div className="phone__note">
+                <span className="phone__dot phone__dot--amber" />
+                <span>
+                  <strong>Bus arrived at gate</strong>
+                  <em>Route 4 · 3:42 PM · Aarav boarded</em>
+                </span>
+              </div>
+              <div className="phone__note">
+                <span className="phone__dot phone__dot--blue" />
+                <span>
+                  <strong>Results published</strong>
+                  <em>Term 1 report card is ready to view</em>
+                </span>
+              </div>
+              <div className="phone__note">
+                <span className="phone__dot phone__dot--green" />
+                <span>
+                  <strong>Attendance · Present</strong>
+                  <em>Marked at the gate, 9:58 AM</em>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 export function Compliance() {
   return (
     <section className="section section--tight" id="compliance">
       <div className="wrap compliance">
         <div className="compliance__copy">
           <p className="eyebrow">
-            <span>06</span>Trust
+            <span>10</span>Trust
           </p>
           <h2 className="sec-title">Certified, registered, hosted here.</h2>
+          <p className="sec-ne" lang="ne">
+            {nepali.compliance}
+          </p>
           <p className="sec-lede">Student data is the most sensitive record a school keeps.</p>
           <ul className="ticks ticks--tight">
             {compliancePoints.map((p) => (
@@ -368,7 +562,7 @@ export function Compliance() {
               <div className="badge__img">
                 <Image
                   src={b.image}
-                  alt={`${b.title} — ${b.subtitle}`}
+                  alt={`${b.title}, ${b.subtitle}`}
                   width={b.width}
                   height={b.height}
                   sizes="(max-width: 720px) 40vw, 200px"
@@ -395,7 +589,7 @@ export function Audiences() {
   return (
     <section className="section section--sage">
       <div className="wrap">
-        <SectionHead index="07" label="Who it's for" title="Built for the school you actually run." />
+        <SectionHead index="09" label="Who it's for" ne={nepali.audiences} title="Built for the school you actually run." />
         <div className="audiences">
           {audiences.map((a) => (
             <article className="audience" key={a.title}>
@@ -415,6 +609,31 @@ export function Audiences() {
 }
 
 /* ------------------------------------------------------------------ */
+export function Faq() {
+  return (
+    <section className="section" id="faq">
+      <div className="wrap">
+        <SectionHead
+          index="11"
+          label="FAQ"
+          ne={nepali.faq}
+          title="The questions principals ask first."
+          body="If yours is not here, call us. A person answers, in Nepali or English."
+        />
+        <dl className="faq">
+          {faq.map((item) => (
+            <div className="faq__item" key={item.q}>
+              <dt>{item.q}</dt>
+              <dd>{item.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 export function Contact() {
   const c = site.contact;
   return (
@@ -422,11 +641,14 @@ export function Contact() {
       <div className="wrap">
         <div className="contact__head">
           <p className="eyebrow">
-            <span>08</span>Contact
+            <span>12</span>Contact
           </p>
           <h2 className="sec-title">Book a demo, or just call.</h2>
+          <p className="sec-ne" lang="ne">
+            {nepali.contact}
+          </p>
           <p className="sec-lede">
-            We&rsquo;ll look at your academic calendar and fee heads — not a slide deck.
+            We&rsquo;ll look at your academic calendar and fee heads, not a slide deck.
           </p>
           <ArrowDoodle className="contact__doodle" />
         </div>

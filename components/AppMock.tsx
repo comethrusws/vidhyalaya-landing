@@ -48,7 +48,7 @@ const unpaid = [
 ];
 
 const students = [
-  { initials: "BJ", name: "Basab Jha", meta: "2083c01s001 · HABS-01-2083-001 · LKG (A)", roll: "—", gender: "Male", guardian: "Basab Jha", admitted: "28 Kartik 2083" },
+  { initials: "BJ", name: "Basab Jha", meta: "2083c01s001 · HABS-01-2083-001 · LKG (A)", roll: "N/A", gender: "Male", guardian: "Basab Jha", admitted: "28 Kartik 2083" },
   { initials: "AS", name: "Aarav Sharma", meta: "2083c03s001 · HABS-03-2083-001 · Class 1 (A)", roll: "1", gender: "Male", guardian: "Rohan Sharma", admitted: "2 Shrawan 2083" },
   { initials: "DM", name: "Dipesh Maharjan", meta: "2083c03s007 · HABS-03-2083-007 · Class 1 (A)", roll: "7", gender: "Male", guardian: "Dipesh Maharjan", admitted: "20 Shrawan 2083" },
   { initials: "KS", name: "Karuna Shrestha", meta: "2083c03s006 · HABS-03-2083-006 · Class 1 (B)", roll: "6", gender: "Female", guardian: "Kiran Shrestha", admitted: "17 Shrawan 2083" },
@@ -348,7 +348,7 @@ function Students() {
                 <em>{s.meta}</em>
               </span>
             </span>
-            <span>—</span>
+            <span>N/A</span>
             <span>{s.gender}</span>
             <span>{s.guardian}</span>
             <span>{s.admitted}</span>
@@ -412,7 +412,7 @@ function Staff() {
                 <em>{s.handle}</em>
               </span>
             </span>
-            <span>—</span>
+            <span>N/A</span>
             <span>{s.role}</span>
             <span>
               <span className="ui-status">Active</span>

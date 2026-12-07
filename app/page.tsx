@@ -4,22 +4,27 @@ import { Hero } from "@/components/Hero";
 import {
   TrustStrip,
   Product,
-  Benefits,
+  FreePackage,
   Modules,
   Fees,
   Records,
   StudentCard,
+  Benefits,
+  TechStack,
+  AppShowcase,
   Compliance,
   Audiences,
+  Faq,
   Contact,
 } from "@/components/sections";
 import { Footer } from "@/components/Footer";
 import { site } from "@/lib/site";
+import { faq } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "EMIS & School Management Software in Nepal",
   description:
-    "Vidhyalaya EMIS is Nepal's EMIS and SMIS for schools and colleges — admissions, attendance, fees, exams, payroll and CEHRD-ready reporting. A Stratigo company. Book a free demo.",
+    "Vidhyalaya EMIS is Nepal's EMIS and SMIS for schools and colleges: free software, hosting, apps and training; admissions, attendance, fees, exams, payroll and CEHRD-ready reporting. A Stratigo company. Book a free demo.",
   alternates: { canonical: "/" },
 };
 
@@ -42,6 +47,8 @@ const softwareJsonLd = {
     "Exams, marksheets and GPA results",
     "HR, payroll and leave",
     "Library circulation",
+    "Hostel and canteen management",
+    "Inventory and assets",
     "GPS bus tracking",
     "Parent mobile app",
     "CEHRD / EMIS reporting",
@@ -51,8 +58,9 @@ const softwareJsonLd = {
     "@type": "Offer",
     priceCurrency: "NPR",
     price: "0",
-    description: "Free demo and onboarding consultation. Annual licence quoted per school size.",
-    url: `${site.domain}/#contact`,
+    description:
+      "Free software, hosting, mobile apps, school website, GPS tracking, attendance device, training and support. Only smart ID cards and readers are charged.",
+    url: `${site.domain}/#pricing`,
   },
 };
 
@@ -82,6 +90,16 @@ const localBusinessJsonLd = {
   ],
 };
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
 export default function Home() {
   return (
     <>
@@ -90,13 +108,17 @@ export default function Home() {
         <Hero />
         <TrustStrip />
         <Product />
-        <Benefits />
+        <FreePackage />
         <Modules />
+        <StudentCard />
         <Fees />
         <Records />
-        <StudentCard />
-        <Compliance />
+        <Benefits />
+        <TechStack />
+        <AppShowcase />
         <Audiences />
+        <Compliance />
+        <Faq />
         <Contact />
       </main>
       <Footer />
@@ -108,6 +130,10 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
     </>
   );

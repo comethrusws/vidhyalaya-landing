@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 
@@ -7,6 +7,13 @@ const inter = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-inter",
+});
+
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  display: "swap",
+  variable: "--font-devanagari",
+  weight: ["400", "500", "600", "700"],
 });
 
 const title = "Vidhyalaya EMIS | EMIS & School Management Software in Nepal";
@@ -37,8 +44,18 @@ export const metadata: Metadata = {
     "attendance software Nepal",
     "school fee management software Nepal",
     "result management software Nepal",
+    "best school management software in Nepal",
+    "free school management software Nepal",
+    "school software with online payment Nepal",
+    "CEHRD EMIS reporting software",
+    "school attendance biometric software Nepal",
+    "student ID card system Nepal",
+    "school bus GPS tracking Nepal",
     "विद्यालय व्यवस्थापन सफ्टवेयर",
     "स्कुल म्यानेजमेन्ट सफ्टवेयर नेपाल",
+    "निःशुल्क स्कुल सफ्टवेयर",
+    "विद्यालय EMIS",
+    "स्कुल व्यवस्थापन प्रणाली",
     "EMIS",
     "SMIS",
   ],
@@ -53,6 +70,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_NP",
+    alternateLocale: ["ne_NP"],
     url: site.domain,
     siteName: site.name,
     title,
@@ -152,8 +170,11 @@ const websiteJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-NP" className={inter.variable}>
+    <html lang="en-NP" className={`${inter.variable} ${notoDevanagari.variable}`}>
       <body>
+        <a className="skip-link" href="#product">
+          Skip to content
+        </a>
         {children}
         <script
           type="application/ld+json"

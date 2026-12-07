@@ -143,6 +143,27 @@ export function Shield({ size = 20, ...p }: IconProps) {
   );
 }
 
+export function BoxIcon({ size = 20, ...p }: IconProps) {
+  return (
+    <svg {...base({ size, ...p })}>
+      <path d="M21 8.2 12 3.5 3 8.2v7.6l9 4.7 9-4.7V8.2Z" />
+      <path d="M3 8.2l9 4.6 9-4.6" />
+      <path d="M12 12.8V20.5" />
+    </svg>
+  );
+}
+
+export function BedIcon({ size = 20, ...p }: IconProps) {
+  return (
+    <svg {...base({ size, ...p })}>
+      <path d="M3 7v11" />
+      <path d="M21 18v-5.5a2.5 2.5 0 0 0-2.5-2.5H10V18" />
+      <path d="M3 13h18" />
+      <circle cx="6.5" cy="10" r="1.8" />
+    </svg>
+  );
+}
+
 export function Lock({ size = 20, ...p }: IconProps) {
   return (
     <svg {...base({ size, ...p })}>

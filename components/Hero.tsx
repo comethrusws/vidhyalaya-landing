@@ -1,4 +1,4 @@
-import { heroStats, site } from "@/lib/site";
+import { heroStats, nepali, site } from "@/lib/site";
 import { Arrow } from "@/components/Icons";
 import { Squiggle } from "@/components/Art";
 import { AppMock, BrowserFrame } from "@/components/AppMock";
@@ -19,9 +19,12 @@ export function Hero() {
             from <span className="marked">one screen<Squiggle /></span>
           </h1>
 
+          <p className="hero__ne hero__ne--title" lang="ne">
+            {nepali.heroTitle}
+          </p>
+
           <p className="hero__lede">
-            Admissions, attendance, fees, exams and government reporting — in one place, without a
-            single register out of step.
+            One school management system for admissions, attendance, fees, exams and reporting.
           </p>
 
           <div className="hero__cta">
@@ -60,7 +63,7 @@ export function Hero() {
       </div>
 
       <p className="sr-only">
-        Vidhyalaya school management software for Nepal — {site.tagline}.
+        Vidhyalaya school management software for Nepal. {site.tagline}.
       </p>
     </section>
   );
