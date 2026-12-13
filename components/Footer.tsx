@@ -1,6 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Clock, Facebook, LinkedIn, Mail, Phone, YouTube } from "@/components/Icons";
+import {
+  Clock,
+  Facebook,
+  Instagram,
+  Mail,
+  Phone,
+  TikTok,
+  YouTube,
+} from "@/components/Icons";
 import { badges, onPageLinks, site } from "@/lib/site";
 
 export function Footer() {
@@ -28,12 +36,20 @@ export function Footer() {
               <Facebook size={16} />
             </a>
             <a
-              href={site.socials.linkedin}
-              aria-label="LinkedIn"
+              href={site.socials.instagram}
+              aria-label="Instagram"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <LinkedIn size={16} />
+              <Instagram size={16} />
+            </a>
+            <a
+              href={site.socials.tiktok}
+              aria-label="TikTok"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <TikTok size={16} />
             </a>
             <a
               href={site.socials.youtube}

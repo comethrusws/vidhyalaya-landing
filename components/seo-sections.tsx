@@ -1,9 +1,9 @@
-import { buyerGuide, explainer, relatedSearches } from "@/lib/site";
+import { buyerGuide, explainer, nepali, relatedSearches } from "@/lib/site";
 
 /**
  * Content sections that exist for people arriving from search.
- * They answer the questions the page itself cannot: what the acronyms mean,
- * what to check before buying, and the phrases schools actually type.
+ * Kept short and scannable: one line per idea, both languages, details
+ * collapsed until someone asks for them.
  */
 
 export function Explainer() {
@@ -18,22 +18,14 @@ export function Explainer() {
           <p className="sec-lede">{explainer.lede}</p>
         </header>
 
-        <div className="explain">
-          <div className="explain__prose">
-            {explainer.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-
-          <dl className="explain__terms">
-            {explainer.terms.map((t) => (
-              <div key={t.term}>
-                <dt>{t.term}</dt>
-                <dd>{t.body}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <dl className="explain__terms explain__terms--wide">
+          {explainer.terms.map((t) => (
+            <div key={t.term}>
+              <dt>{t.term}</dt>
+              <dd>{t.body}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
@@ -66,10 +58,16 @@ export function BuyerGuide() {
 
 export function SearchTerms() {
   return (
-    <div className="search-terms">
-      <h3 className="search-terms__title">
-        What schools search for before they call us
-      </h3>
+    <details className="search-terms">
+      <summary className="search-terms__summary">
+        <span className="search-terms__title">
+          What schools search for before they call us
+        </span>
+        <span className="search-terms__ne" lang="ne">
+          {nepali.searchTerms}
+        </span>
+        <span className="search-terms__more">Show</span>
+      </summary>
       <ul className="terms">
         {relatedSearches.map((term) => (
           <li key={term} lang={/[\u0900-\u097F]/.test(term) ? "ne" : "en"}>
@@ -77,6 +75,6 @@ export function SearchTerms() {
           </li>
         ))}
       </ul>
-    </div>
+    </details>
   );
 }

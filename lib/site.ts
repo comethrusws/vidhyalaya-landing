@@ -32,8 +32,9 @@ export const site = {
     hours: "Sun to Fri, 8:00 AM to 5:30 PM",
   },
   socials: {
-    facebook: "https://facebook.com/vidhyalaya",
-    linkedin: "https://linkedin.com/company/vidhyalaya",
+    facebook: "https://www.facebook.com/share/1avBXbWt1x/",
+    instagram: "https://www.instagram.com/vidhyalayaemis_official",
+    tiktok: "https://www.tiktok.com/@vidhyalayaemi_official",
     youtube: "https://youtube.com/@vidhyalaya",
   },
 } as const;
@@ -69,7 +70,7 @@ export const keywords = [
   "school software Nepal",
   "school software Kathmandu",
   "attendance software Nepal",
-  "biometric attendance software Nepal",
+  "school attendance app Nepal",
   "school fee management software Nepal",
   "school accounting software Nepal",
   "result management software Nepal",
@@ -79,7 +80,6 @@ export const keywords = [
   "school library software Nepal",
   "school bus GPS tracking Nepal",
   "student ID card system Nepal",
-  "RFID attendance Nepal",
   "parent app for schools Nepal",
   "school website Nepal",
   "online fee payment eSewa Khalti school",
@@ -123,31 +123,25 @@ export const relatedSearches = [
 
 /** Short definitions, for the query "what is EMIS in Nepal". */
 export const explainer = {
-  title: "EMIS, SMIS, ERP: the words every demo uses",
+  title: "EMIS, SMIS, ERP: three names, one system",
   ne: "EMIS, SMIS र स्कुल ERP भनेको के हो?",
-  lede:
-    "Three acronyms come up in every sales meeting in Kathmandu, and they are not the same thing.",
-  paragraphs: [
-    "EMIS means education management information system. In Nepal the phrase is used two ways: the government system that CEHRD, the Centre for Education and Human Resource Development, uses to collect enrolment, teacher and infrastructure data every year, and the software a school runs its own records on. The two meet where a school has to produce a return it did not key in twice.",
-    "SMIS is a student management information system. Where EMIS describes the whole institution, SMIS follows one student from admission to alumni: attendance, marks, fees, guardians and the sibling in Grade 4.",
-    "School ERP is the shop-window word for the same software with accounting and payroll inside it. Vidhyalaya EMIS took the first name because CEHRD returns are the part of the year schools lose weeks to.",
-  ],
+  lede: "The words every demo uses, in one line each.",
   terms: [
     {
       term: "EMIS",
-      body: "Education management information system. Institution-level records and the yearly CEHRD return.",
+      body: "Institution records and the yearly CEHRD return.",
     },
     {
       term: "SMIS",
-      body: "Student management information system. One record per student, from admission through results.",
+      body: "One student, from admission to result.",
     },
     {
       term: "School ERP",
-      body: "The whole school in one system: fees, accounting, payroll, inventory and transport beside academics.",
+      body: "The same system with accounting and payroll.",
     },
     {
       term: "CEHRD",
-      body: "Centre for Education and Human Resource Development, the body that collects Nepal's national school data.",
+      body: "The body that collects Nepal's national school data.",
     },
   ],
 } as const;
@@ -159,27 +153,27 @@ export const buyerGuide = {
   items: [
     {
       title: "Does the return come out as a file?",
-      body: "Ask for a sample CEHRD export produced from live data, not a screenshot from a slide. Formats change; see how fast the vendor updates one.",
+      body: "Ask for a real CEHRD export, not a slide.",
     },
     {
       title: "Where do the records live?",
-      body: "Get the country and the provider in writing, plus how you take your data out if you ever leave. Student data is the most sensitive record a school keeps.",
+      body: "Get the country, the provider and the exit plan in writing.",
     },
     {
       title: "Does it survive the power going out?",
-      body: "Attendance at the gate and a receipt at the counter have to work with no internet and sync when the line returns.",
+      body: "Gate attendance and counter receipts must work offline.",
     },
     {
       title: "Who is trained, in which language?",
-      body: "Office staff key in most of the data, not the computer teacher. Training in Nepali, on site, decides whether the system is used in week two.",
+      body: "Office staff, in Nepali, on site. Not the computer teacher.",
     },
     {
       title: "What does year three cost?",
-      body: "Free often means free for one year. Ask for the price of cards, SMS and hardware, and for the renewal figure in writing.",
+      body: "Free for one year is not free. Ask for the renewal figure.",
     },
     {
       title: "Who answers at 9 a.m.?",
-      body: "A fee counter stops on the busiest morning of the term. Get a support number, a name and an answer time before you sign.",
+      body: "Ask for a name, a number and an answer time.",
     },
   ],
 } as const;
@@ -242,7 +236,7 @@ export const idCard = {
 
 export const modules = [
   { title: "Admissions", body: "Enquiry to master record.", icon: "user" },
-  { title: "Attendance", body: "Biometric, RFID or app.", icon: "check" },
+  { title: "Attendance", body: "Gate, class or app.", icon: "check" },
   { title: "Fees & accounting", body: "Invoices, receipts, reminders.", icon: "wallet" },
   { title: "Exams & results", body: "Marks once, marksheets printed.", icon: "chart" },
   { title: "HR & payroll", body: "Staff records, leave, salary.", icon: "people" },
@@ -303,13 +297,12 @@ export const freeItems = [
   { title: "Free mobile apps", body: "Guardian, teacher and staff apps." },
   { title: "Free school website", body: "Fed by your live data." },
   { title: "Free GPS tracking", body: "Live bus location for guardians." },
-  { title: "Free attendance device", body: "Supplied and configured." },
 ] as const;
 
 export const freeHook = {
   question: "If the software is free, how do we stay in business?",
   answer:
-    "We charge only for the hardware in your students' hands: smart ID cards and readers. Software, hosting, apps and training stay free, every year.",
+    "We charge only for the hardware in your students' hands: the smart ID card. Software, hosting, apps and training stay free, every year.",
   answerNe: "सफ्टवेयर, होस्टिङ, एप र तालिम निःशुल्क। तिर्नु पर्ने केवल स्मार्ट आईडी कार्ड।",
 } as const;
 
@@ -328,8 +321,8 @@ export const cardFeatures = [
 
 export const techStack = [
   {
-    title: "Biometric attendance",
-    body: "Works with ZKTeco and most RFID readers.",
+    title: "Attendance in one tap",
+    body: "Card, QR or the teacher's app at the gate.",
   },
   {
     title: "Vidhyalaya EMIS cloud",
@@ -346,11 +339,6 @@ export const techStack = [
 ] as const;
 
 export const techImages = [
-  {
-    image: "/tech/attendance-device.jpg",
-    alt: "Illustration of a biometric fingerprint attendance device at a school entrance, a student marking attendance",
-    caption: "Fingerprint attendance, marked at the gate",
-  },
   {
     image: "/tech/parent-app.jpg",
     alt: "Illustration of a parent's phone showing the live school bus route and arrival notifications from Vidhyalaya EMIS",
@@ -376,7 +364,7 @@ export const appPoints = [
 export const faq = [
   {
     q: "Is Vidhyalaya EMIS really free?",
-    a: "Yes. Software, hosting, apps, website, training and support are free. Only smart ID cards and readers are charged.",
+    a: "Yes. Software, hosting, apps, website, training and support are free. Only the smart ID card is charged.",
   },
   {
     q: "How long does it take to go live?",
@@ -385,10 +373,6 @@ export const faq = [
   {
     q: "Where is our data stored?",
     a: "In a Kathmandu data centre, encrypted, with nightly backups. It never leaves Nepal.",
-  },
-  {
-    q: "Does it work with the attendance machines we already have?",
-    a: "Usually yes. Vidhyalaya works with ZKTeco and most RFID or fingerprint readers.",
   },
   {
     q: "Can parents pay fees online?",
@@ -404,15 +388,15 @@ export const faq = [
   },
   {
     q: "What does EMIS stand for in Nepal?",
-    a: "Education management information system: the software and the government reporting that both carry the name. CEHRD collects national school data through EMIS, and a school's own EMIS holds the records that feed it.",
+    a: "Education management information system: both the government reporting CEHRD collects and the software a school keeps its records in.",
   },
   {
     q: "What is the difference between EMIS and SMIS?",
-    a: "EMIS describes the institution: enrolment, staff, infrastructure and finance. SMIS follows one student, from admission through attendance, marks and fees. Vidhyalaya runs both from the same records.",
+    a: "EMIS describes the institution. SMIS follows one student. Vidhyalaya runs both from the same records.",
   },
   {
     q: "How much does school management software cost in Nepal?",
-    a: "Most vendors charge per student, per year, plus setup. Vidhyalaya charges nothing for software, hosting, apps, website, GPS, the attendance device, training or support. Smart ID cards and readers are the only line on the invoice.",
+    a: "Most vendors charge per student, per year. Vidhyalaya charges nothing for software, hosting, apps, website, GPS, training or support. The smart ID card is the only line on the invoice.",
   },
   {
     q: "Does it work for +2 colleges and NEB results?",
@@ -424,7 +408,7 @@ export const faq = [
   },
   {
     q: "How does a parent know the child reached school?",
-    a: "The card or fingerprint reader marks attendance at the gate. The guardian app and an SMS go out within the minute, and the same app shows the bus position.",
+    a: "The card marks attendance at the gate. The guardian app and an SMS go out within the minute, and the same app shows the bus position.",
   },
   {
     q: "Do we get a school website and an app with our own name?",
@@ -453,10 +437,12 @@ export const nepali = {
   cards: "एउटै कार्ड, दिनभरका सबै काम।",
   fees: "फी तिर्ने दिन, लाइनको झन्झट बिना।",
   records: "हरेक विद्यार्थी, एउटै फाइलमा।",
-  tech: "तपाईंको हार्डवेयरसँग पहिले नै बोल्ने सफ्टवेयर।",
+  tech: "कार्ड, फोन र क्लाउड, एउटै प्रणालीमा।",
   app: "अभिभावकको पकेटमा विद्यालय।",
   audiences: "तपाईंले चलाउने विद्यालयकै लागि बनेको।",
   compliance: "प्रमाणित, दर्ता, नेपालमै होस्ट।",
   faq: "प्रधानाध्यापकले सोध्ने पहिला प्रश्नहरू।",
   contact: "डेमो बुक गर्नुहोस्, वा सिधै फोन गर्नुहोस्।",
+  benefits: "हरेक रुपैयाँ हिसाबमा, हरेक बसमा सुरक्षा।",
+  searchTerms: "विद्यालयहरूले खोज्ने शब्दहरू",
 } as const;

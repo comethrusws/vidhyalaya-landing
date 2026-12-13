@@ -91,7 +91,7 @@ const serviceJsonLd = {
     name: "School management modules in Vidhyalaya EMIS",
     itemListElement: [
       "Student admissions and profiles",
-      "Biometric, RFID and app attendance",
+      "Card, QR and app attendance",
       "Fees, billing, accounting and online payment",
       "Exams, marksheets and report cards",
       "HR, payroll and leave",
@@ -112,7 +112,7 @@ const serviceJsonLd = {
     priceCurrency: "NPR",
     price: "0",
     description:
-      "Free software, hosting, mobile apps, school website, GPS tracking, attendance device, training and support. Only smart ID cards and readers are charged.",
+      "Free software, hosting, mobile apps, school website, GPS tracking, training and support. Only smart ID cards are charged.",
     url: `${site.domain}/#pricing`,
   },
 };
@@ -141,7 +141,7 @@ const softwareJsonLd = {
   },
   featureList: [
     "Student admissions and records",
-    "Biometric and RFID attendance",
+    "Card, QR and app attendance",
     "Fee collection with eSewa and Khalti",
     "Exams, marksheets and GPA results",
     "HR, payroll and leave",
@@ -158,7 +158,7 @@ const softwareJsonLd = {
     priceCurrency: "NPR",
     price: "0",
     description:
-      "Free software, hosting, mobile apps, school website, GPS tracking, attendance device, training and support. Only smart ID cards and readers are charged.",
+      "Free software, hosting, mobile apps, school website, GPS tracking, training and support. Only smart ID cards are charged.",
     url: `${site.domain}/#pricing`,
   },
 };
