@@ -20,9 +20,8 @@ export function Hero() {
           </h1>
 
           <p className="hero__lede">
-            Admissions, attendance, fees, exams, payroll and CEHRD reporting in
-            one school management system, free for schools and colleges across
-            Nepal.
+            Admissions, attendance, fees, exams, payroll and CEHRD reporting,
+            free for schools and colleges in Nepal.
           </p>
 
           <div className="hero__cta">

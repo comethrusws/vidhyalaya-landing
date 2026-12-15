@@ -115,8 +115,8 @@ export function Product() {
             <strong>Live in 2 to 3 weeks</strong>
           </li>
           <li>
-            <span>Hardware</span>
-            <strong>Works with ZKTeco</strong>
+            <span>Language</span>
+            <strong>Nepali and English</strong>
           </li>
           <li>
             <span>Training</span>
@@ -137,17 +137,20 @@ export function Benefits() {
           <HillScene className="benefit__art" />
           <div>
             <h3>Every rupee accounted for</h3>
-            <p>Collection rate, outstanding balances and receipts, the moment they happen.</p>
+            <p>Collection, balances and receipts, as they happen.</p>
           </div>
         </article>
         <article className="benefit">
           <BusScene className="benefit__art" />
           <div>
             <h3>Safe journeys home</h3>
-            <p>Bus location and boarding alerts, straight to the guardian&rsquo;s phone.</p>
+            <p>Bus location and boarding alerts, on the guardian&rsquo;s phone.</p>
           </div>
         </article>
       </div>
+      <p className="wrap benefits__ne" lang="ne">
+        {nepali.benefits}
+      </p>
     </section>
   );
 }
@@ -166,7 +169,7 @@ export function FreePackage() {
               Every school, every year.
             </>
           }
-          body="Software, hosting, apps, website, GPS and the attendance machine, at no cost."
+          body="Software, hosting, apps, website and GPS, at no cost."
         />
 
         <ul className="free-grid">
@@ -394,7 +397,7 @@ export function TechStack() {
       <div className="wrap">
         <SectionHead
           ne={nepali.tech}
-          title="Hardware you can hold, software it already talks to."
+          title="Cards, phones, and the cloud between them."
         />
 
         <div className="tech-feature">
@@ -552,14 +555,25 @@ export function Faq() {
           title="The questions principals ask first."
           body="If yours is not here, call us. A person answers."
         />
-        <dl className="faq">
-          {faq.map((item) => (
-            <div className="faq__item" key={item.q}>
-              <dt>{item.q}</dt>
-              <dd>{item.a}</dd>
+        <div className="faq">
+          {[
+            faq.slice(0, Math.ceil(faq.length / 2)),
+            faq.slice(Math.ceil(faq.length / 2)),
+          ].map((column, ci) => (
+            <div className="faq__col" key={ci}>
+              {column.map((item, i) => (
+                <details
+                  className="faq__item"
+                  key={item.q}
+                  open={ci === 0 && i === 0}
+                >
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
             </div>
           ))}
-        </dl>
+        </div>
         <SearchTerms />
       </div>
     </section>

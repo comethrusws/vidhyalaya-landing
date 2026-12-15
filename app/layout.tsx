@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_Devanagari } from "next/font/google";
+import { Manrope, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { keywords, seoDescription, seoTitle, site } from "@/lib/site";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-latin",
 });
 
 const notoDevanagari = Noto_Sans_Devanagari({
@@ -117,13 +117,18 @@ const orgJsonLd = {
     addressRegion: "Bagmati",
     addressCountry: "NP",
   },
-  sameAs: [site.socials.facebook, site.socials.linkedin, site.socials.youtube],
+  sameAs: [
+    site.socials.facebook,
+    site.socials.instagram,
+    site.socials.tiktok,
+    site.socials.youtube,
+  ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "School management modules",
     itemListElement: [
       "Admissions and student records",
-      "Biometric and RFID attendance",
+      "Card, QR and app attendance",
       "Fees, billing and accounting",
       "Exams, marksheets and results",
       "HR and payroll",
@@ -159,7 +164,7 @@ const websiteJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-NP" className={`${inter.variable} ${notoDevanagari.variable}`}>
+    <html lang="en-NP" className={`${manrope.variable} ${notoDevanagari.variable}`}>
       <body>
         <a className="skip-link" href="#product">
           Skip to content
